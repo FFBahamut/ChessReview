@@ -77,7 +77,25 @@ Built with only the Python standard library and vanilla HTML, CSS, and JavaScrip
 - **Engine Analysis:** For every position in the game, the Python server sends `position fen <fen>` and `go movetime <ms>` to your configured UCI engine subprocess. Centipawn and mate scores are normalized to **White's perspective**, and results are streamed live to the browser via Server-Sent Events (SSE) and cached in memory by game hash + budget.
 - **Move Classification:** Moves are compared against the engine's top choice using the logistic win-probability curve `winPct = 50 + 50 * (2 / (1 + exp(-0.00368208 * cp)) - 1)`. Win-probability loss separates moves into **Best**, **Good**, **Inaccuracy (`?!`)**, **Mistake (`?`)**, and **Blunder (`??`)** (plus forced-mate flips), so late-game fluctuations when already far ahead don't trigger false blunders.
 - **Plain-English Explanations:** A deterministic offline analyzer inspects the board before/after each move and the engine's principal variation (PV) to highlight checkmates, missed/allowed mates, hanging pieces, forks, castling, development, and center control.
-- **Eval Graph:** Plots the evaluation across the entire game with White's perspective normalized smoothly so opening nuances stay visible. Click any point or spike to jump directly to that move.
+- **Eval Graph:** Plots the evaluation across the entire game using a tanh display scaling (`50 + 46 * tanh(cp / 400)`) so opening nuances stay visible while forced mates sit at the edges. Click or drag anywhere on the graph to jump directly to that move.
+- **Estimated Accuracy:** Each side's **Accuracy (est.)** percentage is derived solely from the existing per-move centipawn loss: `clamp(0, 100, 103.1668 * exp(-0.004354 * cpl) - 3.1669)` (best moves score `100%`; mate swings are capped at `600 cp` so artificial `±10000` pseudo-scores don't skew the average).
+
+## Keyboard Shortcuts
+
+- `←` / `→` — previous / next move
+- `Home` / `End` — start / end of game
+- `↑` / `↓` — previous / next critical moment (mistake or blunder)
+- `Space` — play / pause auto-replay
+- `F` — flip board orientation
+- `A` — toggle best-move arrow
+- `M` — mute / unmute synthesized Web Audio sounds
+- `?` — open shortcuts dialog
+- `Esc` — exit line preview, retry mode, or dialog
+
+## Themes & Assets
+
+- Dark theme is default, with a Light theme toggle and three board palettes (**Green**, **Brown**, **Blue**), all remembered in `localStorage`.
+- Chess pieces are inline original geometric SVG silhouettes and sounds are synthesized offline via the Web Audio API (no third-party assets or audio files).
 
 ## Privacy
 
@@ -94,9 +112,13 @@ ChessReview binds strictly to **`127.0.0.1`** by default and runs completely loc
 
 ## Running Tests
 
-A smoke test runs without any chess engine installed:
+Python engine-free smoke & explainer tests:
 ```bash
 python3 -m unittest discover -s tests
+```
+JavaScript pure-logic tests (works with Node.js or macOS JavaScriptCore):
+```bash
+/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc tests/test_ui_logic.js
 ```
 
 ## Credits & Licence

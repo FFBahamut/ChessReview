@@ -39,14 +39,59 @@
     k: "black king",
   };
 
+  const L = window.ChessReviewLogic;
   const START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
   const MATE_SCALAR = 10000;
   const SPEED_PRESETS = {
-    slow: { slideMs: 700, stepMs: 1800 },
-    normal: { slideMs: 400, stepMs: 1100 },
-    fast: { slideMs: 160, stepMs: 500 },
+    slow: { slideMs: 420, stepMs: 1500 },
+    normal: { slideMs: 150, stepMs: 950 },
+    fast: { slideMs: 80, stepMs: 450 },
   };
-  const ANIM_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
+  const ANIM_EASING = "ease-out";
+
+  // Crisp inline SVG Staunton-inspired pieces (100% local, zero third-party assets)
+  function buildPieceSvg(ch) {
+    const isWhite = ch === ch.toUpperCase();
+    const fill = isWhite ? "#f8fafc" : "#1f2937";
+    const stroke = isWhite ? "#1e293b" : "#0f172a";
+    const detail = isWhite ? "#1e293b" : "#cbd5e1";
+    const t = ch.toLowerCase();
+    let body = "";
+    if (t === "p") {
+      body = `<circle cx="22.5" cy="14" r="5.2" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>`
+        + `<path d="M16 32c0-5 2.5-9.5 6.5-11.5C26.5 22.5 29 27 29 32z" fill="${fill}" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/>`
+        + `<path d="M12.5 36.5c0-3 3.5-5 10-5s10 2 10 5H12.5z" fill="${fill}" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/>`;
+    } else if (t === "r") {
+      body = `<path d="M11 37h23v-3.5H11zm2-3.5l2-15h15l2 15zm-1-15v-7h4v3h3.5v-3h6v3H29v-3h4v7z" fill="${fill}" stroke="${stroke}" stroke-width="1.7" stroke-linejoin="round"/>`
+        + `<path d="M14.5 31h16M14.5 21h16" stroke="${detail}" stroke-width="1.2" stroke-linecap="round"/>`;
+    } else if (t === "n") {
+      body = `<path d="M12 37h21v-3.5l-2-2.5c2-5.5 2-12.5-1.5-17.5C27.5 11 23.5 9 19 9l-1-3-3.5 3.5C12.5 11.5 11.5 15 11.5 18l3 2.5 4.5-2.5c0 3-4.5 5-6 10.5l-1 8.5z" fill="${fill}" stroke="${stroke}" stroke-width="1.7" stroke-linejoin="round"/>`
+        + `<circle cx="19" cy="14" r="1.2" fill="${detail}"/>`
+        + `<path d="M23.5 11c3.5 3 4.8 9 3.2 15.5" fill="none" stroke="${detail}" stroke-width="1.2" stroke-linecap="round"/>`;
+    } else if (t === "b") {
+      body = `<circle cx="22.5" cy="9.5" r="2.4" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>`
+        + `<path d="M22.5 12c-5 4-8 9.2-8 14 0 3 2.3 5.5 8 5.5s8-2.5 8-5.5c0-4.8-3-10-8-14z" fill="${fill}" stroke="${stroke}" stroke-width="1.7" stroke-linejoin="round"/>`
+        + `<path d="M19.5 22.5l6 0M22.5 19.5l0 6" stroke="${detail}" stroke-width="1.5" stroke-linecap="round"/>`
+        + `<path d="M11 37c4-2.5 8-3.2 11.5-3.2s7.5.7 11.5 3.2" fill="none" stroke="${stroke}" stroke-width="2.6" stroke-linecap="round"/>`
+        + `<path d="M14 33.5h17" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>`;
+    } else if (t === "q") {
+      body = `<circle cx="9.5" cy="13.5" r="2.2" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`
+        + `<circle cx="16" cy="10.5" r="2.2" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`
+        + `<circle cx="22.5" cy="9" r="2.2" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`
+        + `<circle cx="29" cy="10.5" r="2.2" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`
+        + `<circle cx="35.5" cy="13.5" r="2.2" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`
+        + `<path d="M10.5 15.5l4.5 14h15l4.5-14-6.5 8.5-5.5-12.5-5.5 12.5z" fill="${fill}" stroke="${stroke}" stroke-width="1.7" stroke-linejoin="round"/>`
+        + `<path d="M13 33.5h19v3.5H13z" fill="${fill}" stroke="${stroke}" stroke-width="1.7" stroke-linejoin="round"/>`
+        + `<path d="M15 30h15" stroke="${detail}" stroke-width="1.2"/>`;
+    } else if (t === "k") {
+      body = `<path d="M22.5 6v7.5M18.8 9.2h7.4" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round"/>`
+        + `<path d="M13.5 29.5c-4-4-4.5-11 0-14 3.2-2.1 7-.8 9 3 2-3.8 5.8-5.1 9-3 4.5 3 4 10 0 14z" fill="${fill}" stroke="${stroke}" stroke-width="1.7" stroke-linejoin="round"/>`
+        + `<path d="M22.5 18.5v11" stroke="${detail}" stroke-width="1.3" stroke-linecap="round"/>`
+        + `<path d="M13 33.5h19v3.5H13z" fill="${fill}" stroke="${stroke}" stroke-width="1.7" stroke-linejoin="round"/>`
+        + `<path d="M14.5 30h16" stroke="${detail}" stroke-width="1.2"/>`;
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" aria-hidden="true">${body}</svg>`;
+  }
 
   const SAMPLE_PGN = `[Event "Live Chess"]
 [Site "Chess.com"]
@@ -82,6 +127,9 @@
     showBadge: true,
     alwaysArrow: false,
     playbackSpeed: "normal",
+    muted: false,
+    theme: "dark",
+    boardTheme: "green",
     activeJobId: null,
     eventSource: null,
     analyzing: false,
@@ -89,6 +137,8 @@
     totalPositions: 0,
     completedPositions: 0,
     preview: null, // { label, baseFen, uci[], san[], step, fens[], isWatch }
+    retry: null, // { ply, fenBefore, bestMoveUci, bestMoveSan, gameMoveUci, selectedSq, status, message, revealed }
+    draggingGraph: false,
     replayTimer: null,
     watchTimer: null,
     badgeTimer: null,
@@ -99,13 +149,21 @@
 
   // --- DOM refs ---
   const engineStatusEl = document.getElementById("engine-status");
+  const boardThemeSelectEl = document.getElementById("board-theme-select");
+  const btnThemeEl = document.getElementById("btn-theme");
+  const btnMuteEl = document.getElementById("btn-mute");
   const chkShowBadgeEl = document.getElementById("chk-show-badge");
   const chkAlwaysArrowEl = document.getElementById("chk-always-arrow");
   const btnFlipEl = document.getElementById("btn-flip");
+  const btnShortcutsEl = document.getElementById("btn-shortcuts");
+  const shortcutsDialogEl = document.getElementById("shortcuts-dialog");
+  const btnCloseShortcutsEl = document.getElementById("btn-close-shortcuts");
 
   const boardEl = document.getElementById("board");
   const arrowLayerEl = document.getElementById("arrow-layer");
+  const piecesLayerEl = document.getElementById("pieces-layer");
   const badgeLayerEl = document.getElementById("badge-layer");
+  const retryBannerEl = document.getElementById("retry-banner");
   const evalBarEl = document.getElementById("eval-bar");
   const evalFillEl = document.getElementById("eval-fill");
   const evalScoreEl = document.getElementById("eval-score");
@@ -113,15 +171,19 @@
   const playerTopSwatchEl = document.getElementById("player-top-swatch");
   const playerTopNameEl = document.getElementById("player-top-name");
   const playerTopEloEl = document.getElementById("player-top-elo");
+  const playerTopTurnEl = document.getElementById("player-top-turn");
   const playerTopClockEl = document.getElementById("player-top-clock");
   const playerBottomSwatchEl = document.getElementById("player-bottom-swatch");
   const playerBottomNameEl = document.getElementById("player-bottom-name");
   const playerBottomEloEl = document.getElementById("player-bottom-elo");
+  const playerBottomTurnEl = document.getElementById("player-bottom-turn");
   const playerBottomClockEl = document.getElementById("player-bottom-clock");
 
   const btnFirstEl = document.getElementById("btn-first");
   const btnPrevEl = document.getElementById("btn-prev");
   const btnPlayPauseEl = document.getElementById("btn-play-pause");
+  const btnCritPrevEl = document.getElementById("btn-crit-prev");
+  const btnCritNextEl = document.getElementById("btn-crit-next");
   const navStatusEl = document.getElementById("nav-status");
   const btnNextEl = document.getElementById("btn-next");
   const btnLastEl = document.getElementById("btn-last");
@@ -131,8 +193,12 @@
   const graphMetaEl = document.getElementById("graph-meta");
   const graphTooltipEl = document.getElementById("graph-tooltip");
 
+  const importCollapsedBarEl = document.getElementById("import-collapsed-bar");
+  const collapsedTitleEl = document.getElementById("collapsed-title");
+  const btnNewReviewEl = document.getElementById("btn-new-review");
   const importDetailsEl = document.getElementById("import-details");
   const gameResultBadgeEl = document.getElementById("game-result-badge");
+  const reviewSummaryBadgeEl = document.getElementById("review-summary-badge");
   const pgnInputEl = document.getElementById("pgn-input");
   const pgnFileEl = document.getElementById("pgn-file");
   const btnSampleEl = document.getElementById("btn-sample");
@@ -147,9 +213,12 @@
   const summaryMetaEl = document.getElementById("summary-meta");
   const summaryBarWEl = document.getElementById("summary-bar-w");
   const summaryBarBEl = document.getElementById("summary-bar-b");
+  const accWEl = document.getElementById("acc-w");
+  const accBEl = document.getElementById("acc-b");
 
   const movesMetaEl = document.getElementById("moves-meta");
   const moveListEl = document.getElementById("move-list");
+  const moveListSkeletonEl = document.getElementById("move-list-skeleton");
   const pvBadgeEl = document.getElementById("pv-badge");
   const pvHeadlineEl = document.getElementById("pv-headline");
   const pvDepthEl = document.getElementById("pv-depth");
@@ -160,6 +229,7 @@
   const explainHeadlineEl = document.getElementById("explain-headline");
   const explainBestEl = document.getElementById("explain-best");
   const explainActionsEl = document.getElementById("explain-actions");
+  const btnTryBestEl = document.getElementById("btn-try-best");
   const btnPreviewLineEl = document.getElementById("btn-preview-line");
   const btnPreviewAltEl = document.getElementById("btn-preview-alt");
   const previewBarEl = document.getElementById("preview-bar");
@@ -252,50 +322,15 @@
   }
 
   function formatEvalText(ev) {
-    if (!ev) return "—";
-    if (ev.terminal === "checkmate") {
-      return ev.winner === "w" ? "1-0" : "0-1";
-    }
-    if (ev.mateIn !== null && ev.mateIn !== undefined) {
-      const m = ev.mateIn;
-      if (m === 0) return "#";
-      return m > 0 ? `M${m}` : `-M${Math.abs(m)}`;
-    }
-    if (ev.evalCp !== null && ev.evalCp !== undefined) {
-      const pawns = (ev.evalCp / 100).toFixed(2);
-      return ev.evalCp > 0 ? `+${pawns}` : pawns;
-    }
-    return "0.00";
+    return L.formatEvalDisplay(ev);
   }
 
   function formatEvalWithSide(ev) {
-    const raw = formatEvalText(ev);
-    if (!ev || raw === "—") return "—";
-    if (ev.terminal === "checkmate") {
-      return ev.winner === "w" ? "White wins" : "Black wins";
-    }
-    if (ev.mateIn !== null && ev.mateIn !== undefined) {
-      if (ev.mateIn === 0) return "Mate";
-      return ev.mateIn > 0 ? `White ${raw}` : `Black ${raw}`;
-    }
-    if (ev.evalCp !== null && ev.evalCp !== undefined) {
-      if (ev.evalCp > 10) return `White ${raw}`;
-      if (ev.evalCp < -10) return `Black ${raw}`;
-      return `Equal ${raw}`;
-    }
-    return raw;
+    return L.formatEvalWithSide(ev);
   }
 
   function evalToPercent(ev) {
-    if (!ev) return 50;
-    if (ev.terminal === "checkmate") {
-      return ev.winner === "w" ? 100 : 0;
-    }
-    if (ev.mateIn !== null && ev.mateIn !== undefined) {
-      return ev.mateIn > 0 ? 97 : 3;
-    }
-    const cp = ev.evalCp || 0;
-    return Math.max(3, Math.min(97, winPctFromCp(cp)));
+    return L.evalToGraphPercent(ev);
   }
 
   function classifyMove(ply) {
@@ -381,6 +416,259 @@
     );
   }
 
+  // --- Web Audio API synthesized sounds (no audio files) ---
+  let audioCtx = null;
+  function getAudioCtx() {
+    if (state.muted) return null;
+    if (!audioCtx && typeof window !== "undefined") {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        try { audioCtx = new AC(); } catch { return null; }
+      }
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playTone(freqStart, freqEnd, durationMs, gainVal, type, delayMs) {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const t0 = ctx.currentTime + (delayMs || 0) / 1000;
+    const dur = durationMs / 1000;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || "triangle";
+    osc.frequency.setValueAtTime(freqStart, t0);
+    if (freqEnd !== freqStart) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), t0 + dur);
+    }
+    gain.gain.setValueAtTime(gainVal, t0);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.01);
+  }
+
+  function playMoveSound(move, cls) {
+    if (state.muted || !move) return;
+    if (cls && (cls.key === "blunder" || cls.key === "mistake")) {
+      playTone(cls.key === "blunder" ? 240 : 285, 165, 145, 0.08, "sine", 0);
+      return;
+    }
+    if (move.isCheckmate || move.inCheck) {
+      playTone(540, 760, 120, 0.08, "sine", 0);
+      return;
+    }
+    if (move.san && (move.san.startsWith("O-O"))) {
+      playTone(250, 120, 55, 0.09, "triangle", 0);
+      playTone(210, 105, 55, 0.08, "triangle", 75);
+      return;
+    }
+    if (move.san && move.san.includes("x")) {
+      playTone(195, 78, 75, 0.12, "triangle", 0);
+      return;
+    }
+    playTone(260, 125, 50, 0.08, "triangle", 0);
+  }
+
+  function loadPreferences() {
+    try {
+      const t = window.localStorage.getItem("chessreview_theme");
+      if (t === "light" || t === "dark") state.theme = t;
+      const b = window.localStorage.getItem("chessreview_board_theme");
+      if (b === "green" || b === "brown" || b === "blue") state.boardTheme = b;
+      const m = window.localStorage.getItem("chessreview_muted");
+      if (m === "true") state.muted = true;
+    } catch {
+      // Ignore storage errors
+    }
+    applyPreferences();
+  }
+
+  function savePref(key, val) {
+    try { window.localStorage.setItem(key, String(val)); } catch {}
+  }
+
+  function applyPreferences() {
+    document.documentElement.dataset.theme = state.theme;
+    document.documentElement.dataset.board = state.boardTheme;
+    if (btnThemeEl) {
+      btnThemeEl.textContent = state.theme === "dark" ? "Light" : "Dark";
+      btnThemeEl.setAttribute("aria-label", state.theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    }
+    if (boardThemeSelectEl) {
+      boardThemeSelectEl.value = state.boardTheme;
+    }
+    if (btnMuteEl) {
+      btnMuteEl.textContent = state.muted ? "Muted" : "Sound";
+      btnMuteEl.setAttribute("aria-pressed", state.muted ? "true" : "false");
+    }
+  }
+
+  function toggleTheme() {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    savePref("chessreview_theme", state.theme);
+    applyPreferences();
+    renderEvalGraph();
+  }
+
+  function toggleMute() {
+    state.muted = !state.muted;
+    savePref("chessreview_muted", state.muted);
+    applyPreferences();
+  }
+
+  function setImportCollapsed(collapsed, titleText) {
+    if (collapsed) {
+      importDetailsEl.open = false;
+      importDetailsEl.classList.add("hidden");
+      importCollapsedBarEl.classList.remove("hidden");
+      if (titleText) collapsedTitleEl.textContent = titleText;
+    } else {
+      importDetailsEl.classList.remove("hidden");
+      importDetailsEl.open = true;
+      importCollapsedBarEl.classList.add("hidden");
+    }
+  }
+
+  function setSkeletonLoading(flag) {
+    if (!moveListSkeletonEl) return;
+    moveListSkeletonEl.classList.toggle("hidden", !flag);
+  }
+
+  // --- Retry mode ("Try the best move") — 100% client-side, never calls engine ---
+  function startRetryMode() {
+    if (!state.game || state.currentPly <= 0) return;
+    const ply = state.currentPly;
+    const move = getMoveForPly(ply);
+    const prevEv = state.evals[ply - 1];
+    if (!move || !prevEv || !prevEv.bestMoveUci) return;
+    stopReplay();
+    exitPreview(true);
+    state.retry = {
+      ply,
+      fenBefore: getFenForPly(ply - 1),
+      bestMoveUci: prevEv.bestMoveUci,
+      bestMoveSan: prevEv.bestMoveSan || prevEv.bestMoveUci,
+      gameMoveUci: move.uci,
+      selectedSq: null,
+      status: "active",
+      message: "Find the best move for " + (move.color === "w" ? "White" : "Black"),
+      revealed: false,
+    };
+    renderBoard(null);
+    renderRetryBanner();
+  }
+
+  function exitRetryMode(skipRender) {
+    if (!state.retry) return;
+    state.retry = null;
+    renderRetryBanner();
+    if (!skipRender) {
+      renderBoard(null);
+    }
+  }
+
+  function renderRetryBanner() {
+    if (!retryBannerEl) return;
+    if (!state.retry) {
+      retryBannerEl.classList.add("hidden");
+      boardFrameEl.classList.remove("is-retry", "is-retry-success");
+      return;
+    }
+    retryBannerEl.textContent = state.retry.message;
+    retryBannerEl.className = "retry-banner"
+      + (state.retry.status === "correct" ? " success" : state.retry.status === "wrong" || state.retry.status === "same-blunder" ? " wrong" : "");
+    boardFrameEl.classList.toggle("is-retry", state.retry.status !== "correct");
+    boardFrameEl.classList.toggle("is-retry-success", state.retry.status === "correct");
+  }
+
+  function handleRetrySquareClick(sqStr) {
+    if (!state.retry || state.retry.status === "correct") return;
+    const pos = parseFen(state.retry.fenBefore);
+    if (!pos) return;
+    const idx = sqIndex(sqStr);
+    if (idx < 0) return;
+    const piece = pos.board[idx];
+    const pColor = pieceColor(piece);
+
+    if (!state.retry.selectedSq) {
+      if (piece && pColor === pos.turn) {
+        state.retry.selectedSq = sqStr;
+        renderBoard(null);
+      }
+      return;
+    }
+
+    if (sqStr === state.retry.selectedSq) {
+      state.retry.selectedSq = null;
+      renderBoard(null);
+      return;
+    }
+    if (piece && pColor === pos.turn) {
+      state.retry.selectedSq = sqStr;
+      renderBoard(null);
+      return;
+    }
+
+    const fromSq = state.retry.selectedSq;
+    const fromPiece = pos.board[sqIndex(fromSq)];
+    let uci = fromSq + sqStr;
+    if (fromPiece && fromPiece.toLowerCase() === "p" && (sqStr[1] === "8" || sqStr[1] === "1")) {
+      uci += "q";
+    }
+    state.retry.selectedSq = null;
+
+    const result = L.checkRetryMove(uci, state.retry.bestMoveUci, state.retry.gameMoveUci);
+    const curEv = state.evals[state.retry.ply];
+    const exp = curEv && curEv.explanation ? curEv.explanation : null;
+    if (result.correct) {
+      state.retry.status = "correct";
+      state.retry.message = `Correct! ${state.retry.bestMoveSan} is best`;
+      playTone(523, 784, 170, 0.09, "sine", 0);
+      renderBoard(null);
+      renderRetryBanner();
+      window.setTimeout(() => {
+        if (state.retry && state.retry.status === "correct") {
+          exitRetryMode(false);
+        }
+      }, 1450);
+    } else if (result.status === "same-blunder") {
+      state.retry.status = "same-blunder";
+      state.retry.message = exp && exp.headline ? `Game move — ${exp.headline}` : "That was the game move. Try again!";
+      playTone(250, 170, 130, 0.07, "sine", 0);
+      renderBoard(null);
+      renderRetryBanner();
+    } else {
+      state.retry.status = "wrong";
+      state.retry.message = exp && exp.headline ? `Not quite — avoid: ${exp.headline}` : "Not the best move — try again!";
+      playTone(280, 200, 120, 0.06, "sine", 0);
+      renderBoard(null);
+      renderRetryBanner();
+    }
+  }
+
+  function jumpCritical(dir) {
+    if (!state.game) return;
+    const crit = L.getCriticalPlies(state.classifications, state.game.totalPlies);
+    const target = dir > 0 ? L.nextCriticalPly(crit, state.currentPly) : L.prevCriticalPly(crit, state.currentPly);
+    if (target !== null) goToPly(target);
+  }
+
+  function renderCriticalButtons() {
+    if (!state.game) {
+      if (btnCritPrevEl) btnCritPrevEl.disabled = true;
+      if (btnCritNextEl) btnCritNextEl.disabled = true;
+      return;
+    }
+    const crit = L.getCriticalPlies(state.classifications, state.game.totalPlies);
+    if (btnCritPrevEl) btnCritPrevEl.disabled = L.prevCriticalPly(crit, state.currentPly) === null;
+    if (btnCritNextEl) btnCritNextEl.disabled = L.nextCriticalPly(crit, state.currentPly) === null;
+  }
+
   function getSpeed() {
     return SPEED_PRESETS[state.playbackSpeed] || SPEED_PRESETS.normal;
   }
@@ -436,6 +724,7 @@
       state.replayTimer = null;
     }
     renderPlayButton();
+    renderCriticalButtons();
   }
 
   function renderPlayButton() {
@@ -470,6 +759,7 @@
       }
     }, getSpeed().stepMs);
     renderPlayButton();
+    renderCriticalButtons();
   }
 
   function toggleReplay() {
@@ -543,10 +833,10 @@
   }
 
   function animateTransition(prevFen, nextFen) {
-    if (prefersReducedMotion() || prevFen === nextFen) return;
+    if (prefersReducedMotion() || prevFen === nextFen) return false;
     const prevPos = parseFen(prevFen);
     const nextPos = parseFen(nextFen);
-    if (!prevPos || !nextPos) return;
+    if (!prevPos || !nextPos) return false;
 
     const disappeared = [];
     const appeared = [];
@@ -558,7 +848,7 @@
         if (b) appeared.push({ sq, piece: b });
       }
     }
-    if (disappeared.length > 4 || appeared.length > 4) return;
+    if (disappeared.length > 4 || appeared.length > 4) return false;
 
     const moves = [];
     const usedFrom = new Set();
@@ -571,10 +861,11 @@
         moves.push({ from: match.sq, to: dst.sq, piece: dst.piece });
       }
     }
-    if (moves.length === 0) return;
+    const captured = disappeared.filter((src) => !usedFrom.has(src.sq));
+    if (moves.length === 0 && captured.length === 0) return false;
 
     const parent = boardEl.parentElement;
-    if (!parent) return;
+    if (!parent) return false;
 
     const layer = document.createElement("div");
     layer.className = "board-anim-layer";
@@ -583,36 +874,50 @@
     state.animLayer = layer;
 
     const layerRect = layer.getBoundingClientRect();
+    const fadeEls = [];
+    for (const cap of captured) {
+      const cell = boardEl.querySelector(`[data-square="${sqName(cap.sq)}"]`);
+      if (!cell) continue;
+      const rect = cell.getBoundingClientRect();
+      const el = document.createElement("span");
+      el.className = "anim-piece";
+      el.style.left = `${rect.left - layerRect.left}px`;
+      el.style.top = `${rect.top - layerRect.top}px`;
+      el.style.width = `${rect.width}px`;
+      el.style.height = `${rect.height}px`;
+      el.style.opacity = "1";
+      el.innerHTML = buildPieceSvg(cap.piece);
+      layer.appendChild(el);
+      fadeEls.push(el);
+    }
+
     const entries = [];
     for (const mv of moves) {
       const fromCell = boardEl.querySelector(`[data-square="${sqName(mv.from)}"]`);
       const toCell = boardEl.querySelector(`[data-square="${sqName(mv.to)}"]`);
       if (!fromCell || !toCell) continue;
-      const destGlyph = toCell.querySelector(".piece-glyph");
-      if (destGlyph) {
-        destGlyph.style.visibility = "hidden";
-        state.animHidden.push(destGlyph);
+      const destPiece = piecesLayerEl.querySelector(`[data-piece-sq="${sqName(mv.to)}"]`);
+      if (destPiece) {
+        destPiece.style.visibility = "hidden";
+        state.animHidden.push(destPiece);
       }
       const fromRect = fromCell.getBoundingClientRect();
       const toRect = toCell.getBoundingClientRect();
       const el = document.createElement("span");
-      el.className = `piece-glyph anim-piece ${
-        pieceColor(mv.piece) === "w" ? "piece-white" : "piece-black"
-      }`;
-      el.textContent = PIECE_GLYPHS[mv.piece];
+      el.className = "anim-piece";
       el.style.left = `${fromRect.left - layerRect.left}px`;
       el.style.top = `${fromRect.top - layerRect.top}px`;
       el.style.width = `${fromRect.width}px`;
       el.style.height = `${fromRect.height}px`;
-      el.style.fontSize = window.getComputedStyle(fromCell).fontSize;
       el.style.transform = "translate(0px, 0px)";
+      el.innerHTML = buildPieceSvg(mv.piece);
       layer.appendChild(el);
       entries.push({ el, dx: toRect.left - fromRect.left, dy: toRect.top - fromRect.top });
     }
 
-    if (entries.length === 0) {
+    if (entries.length === 0 && fadeEls.length === 0) {
       cancelAnim();
-      return;
+      return false;
     }
 
     const slideMs = getSpeed().slideMs;
@@ -622,8 +927,12 @@
         e.el.style.transition = `transform ${slideMs}ms ${ANIM_EASING}`;
         e.el.style.transform = `translate(${e.dx}px, ${e.dy}px)`;
       }
+      for (const fe of fadeEls) {
+        fe.style.transition = `opacity ${Math.round(slideMs * 0.9)}ms ease-out`;
+        fe.style.opacity = "0";
+      }
     });
-    state.animTimer = window.setTimeout(cancelAnim, slideMs + 50);
+    state.animTimer = window.setTimeout(cancelAnim, slideMs + 45);
     return true;
   }
 
@@ -730,6 +1039,9 @@
   }
 
   function activeBoardFen() {
+    if (state.retry) {
+      return state.retry.fenBefore;
+    }
     if (state.preview) {
       return state.preview.fens[state.preview.step] || state.preview.baseFen;
     }
@@ -765,7 +1077,7 @@
 
   function renderArrow() {
     arrowLayerEl.textContent = "";
-    if (!state.game) return;
+    if (!state.game || state.retry) return;
 
     // Preview mode: draw next move arrow on the previewed board
     if (state.preview) {
@@ -868,18 +1180,20 @@
 
     const previewMoveUci =
       state.preview && state.preview.step > 0 ? state.preview.uci[state.preview.step - 1] : null;
-    const move = state.preview ? null : getMoveForPly(state.currentPly);
+    const move = state.preview || state.retry ? null : getMoveForPly(state.currentPly);
     const lastFrom = previewMoveUci ? previewMoveUci.slice(0, 2) : move ? move.uci.slice(0, 2) : null;
     const lastTo = previewMoveUci ? previewMoveUci.slice(2, 4) : move ? move.uci.slice(2, 4) : null;
 
     let kingCheckSq = null;
-    if (move && move.inCheck) {
+    if (move && (move.inCheck || move.isCheckmate)) {
       const kChar = pos.turn === "w" ? "K" : "k";
       const kIdx = pos.board.indexOf(kChar);
       if (kIdx >= 0) kingCheckSq = sqName(kIdx);
     }
 
     boardEl.textContent = "";
+    if (piecesLayerEl) piecesLayerEl.textContent = "";
+
     for (let visualRow = 0; visualRow < 8; visualRow++) {
       const rank = state.flipped ? visualRow : 7 - visualRow;
       for (let visualCol = 0; visualCol < 8; visualCol++) {
@@ -899,7 +1213,11 @@
         );
 
         if (name === lastFrom || name === lastTo) cell.classList.add("last-move");
-        if (name === kingCheckSq) cell.classList.add("in-check");
+        if (state.retry && state.retry.selectedSq === name) cell.classList.add("retry-selected");
+        if (name === kingCheckSq) {
+          cell.classList.add("in-check");
+          if (!prefersReducedMotion()) cell.classList.add("pulse-once");
+        }
 
         if (visualCol === 0) {
           const rLbl = document.createElement("span");
@@ -914,23 +1232,35 @@
           cell.appendChild(fLbl);
         }
 
-        if (piece) {
-          const glyph = document.createElement("span");
-          glyph.className = `piece-glyph ${pieceColor(piece) === "w" ? "piece-white" : "piece-black"}`;
-          glyph.textContent = PIECE_GLYPHS[piece];
-          cell.appendChild(glyph);
+        if (state.retry) {
+          cell.addEventListener("click", () => handleRetrySquareClick(name));
         }
 
         boardEl.appendChild(cell);
+
+        if (piece && piecesLayerEl) {
+          const pEl = document.createElement("div");
+          pEl.className = "svg-piece";
+          pEl.dataset.pieceSq = name;
+          pEl.style.left = `${visualCol * 12.5}%`;
+          pEl.style.top = `${visualRow * 12.5}%`;
+          pEl.innerHTML = buildPieceSvg(piece);
+          piecesLayerEl.appendChild(pEl);
+        }
       }
     }
 
     let didAnimate = false;
-    if (prevFen) {
+    if (prevFen && !state.retry) {
       didAnimate = Boolean(animateTransition(prevFen, fen));
     }
     renderArrow();
-    renderSquareBadge(didAnimate ? Math.round(getSpeed().slideMs * 0.88) : 0);
+    if (!state.retry) {
+      renderSquareBadge(didAnimate ? Math.round(getSpeed().slideMs * 0.9) : 0);
+    } else if (badgeLayerEl) {
+      badgeLayerEl.textContent = "";
+    }
+    renderRetryBanner();
   }
 
   function renderPlayers() {
@@ -958,15 +1288,24 @@
       ? { color: "black", name: bName, elo: bElo, clock: bClock }
       : { color: "white", name: wName, elo: wElo, clock: wClock };
 
+    const posNow = parseFen(activeBoardFen());
+    const sideToMove = posNow ? posNow.turn : "w";
+
     playerTopSwatchEl.className = `player-swatch ${top.color}`;
     playerTopNameEl.textContent = top.name;
     playerTopEloEl.textContent = top.elo;
     playerTopClockEl.textContent = top.clock;
+    if (playerTopTurnEl) {
+      playerTopTurnEl.classList.toggle("hidden", !state.game || (top.color === "white" ? "w" : "b") !== sideToMove);
+    }
 
     playerBottomSwatchEl.className = `player-swatch ${bottom.color}`;
     playerBottomNameEl.textContent = bottom.name;
     playerBottomEloEl.textContent = bottom.elo;
     playerBottomClockEl.textContent = bottom.clock;
+    if (playerBottomTurnEl) {
+      playerBottomTurnEl.classList.toggle("hidden", !state.game || (bottom.color === "white" ? "w" : "b") !== sideToMove);
+    }
   }
 
   function renderEvalBar() {
@@ -974,7 +1313,15 @@
     const pctWhite = evalToPercent(ev);
     evalBarEl.classList.toggle("flipped", state.flipped);
     evalFillEl.style.height = `${pctWhite}%`;
-    evalScoreEl.textContent = formatEvalText(ev);
+    const txt = formatEvalText(ev);
+    evalScoreEl.textContent = txt;
+    const whiteAdvantage = pctWhite >= 50;
+    const whiteOnBottom = !state.flipped;
+    const showAtBottom = whiteAdvantage === whiteOnBottom;
+    evalScoreEl.classList.toggle("pos-bottom", showAtBottom);
+    evalScoreEl.classList.toggle("pos-top", !showAtBottom);
+    evalScoreEl.classList.toggle("on-white", whiteAdvantage);
+    evalScoreEl.classList.toggle("on-black", !whiteAdvantage);
   }
 
   function renderNav() {
@@ -992,6 +1339,7 @@
       navStatusEl.textContent = `${prefix} ${m.san} (${state.currentPly}/${total})`;
     }
     renderPlayButton();
+    renderCriticalButtons();
   }
 
   function renderMoveList() {
@@ -1054,10 +1402,14 @@
 
     const cls = state.classifications[move.ply];
     if (cls) {
+      const prevEv = state.evals[move.ply - 1] || null;
+      const currEv = state.evals[move.ply] || null;
       const badge = document.createElement("span");
-      badge.className = `move-badge ${cls.key}`;
-      badge.textContent = cls.badgeText;
-      badge.title = `${cls.label} (${cls.winLoss !== undefined ? cls.winLoss + "% win loss, " : ""}${cls.cpLoss} cp loss)`;
+      badge.className = `move-badge-icon ${cls.key}`;
+      badge.textContent = cls.symbol;
+      const tip = L.formatTooltipLoss(cls, prevEv, currEv, move.color);
+      badge.title = tip;
+      badge.setAttribute("aria-label", tip);
       btn.appendChild(badge);
     }
 
@@ -1101,10 +1453,14 @@
       if (total === 0) return;
       for (const k of keys) {
         if (sideCounts[k] === 0) continue;
+        const pct = (sideCounts[k] / total) * 100;
         const seg = document.createElement("div");
-        seg.className = `stacked-seg cls-${k}`;
-        seg.style.width = `${(sideCounts[k] / total) * 100}%`;
+        seg.className = `stacked-seg ${k}`;
+        seg.style.width = `${pct}%`;
         seg.title = `${CLASS_META[k].label}: ${sideCounts[k]}`;
+        if (pct >= 11) {
+          seg.textContent = String(sideCounts[k]);
+        }
         el.appendChild(seg);
       }
     };
@@ -1112,11 +1468,18 @@
     renderBar(summaryBarWEl, counts.w);
     renderBar(summaryBarBEl, counts.b);
 
+    const acc = state.game
+      ? L.computeEstimatedAccuracy(state.game.moves, state.classifications)
+      : { w: null, b: null };
+    if (accWEl) accWEl.textContent = L.formatAccuracy(acc.w);
+    if (accBEl) accBEl.textContent = L.formatAccuracy(acc.b);
+
     const classifiedTotal =
-      keys.reduce((acc, k) => acc + counts.w[k] + counts.b[k], 0);
+      keys.reduce((accSum, k) => accSum + counts.w[k] + counts.b[k], 0);
     summaryMetaEl.textContent = state.game
       ? `${classifiedTotal} / ${state.game.totalPlies} classified`
       : "White vs Black";
+    renderCriticalButtons();
   }
 
   let currentPreviewLines = { primary: null, alt: null, watch: null };
@@ -1169,6 +1532,12 @@
 
       const punishLine = exp.punishmentLine || null;
       const bestLine = exp.bestLine || null;
+      const canRetry = Boolean(
+        cls && (cls.key === "mistake" || cls.key === "blunder") && prevEv && prevEv.bestMoveUci
+      );
+      if (btnTryBestEl) {
+        btnTryBestEl.classList.toggle("hidden", !canRetry);
+      }
       if (punishLine) {
         currentPreviewLines.primary = punishLine;
         currentPreviewLines.alt = bestLine;
@@ -1176,16 +1545,19 @@
         btnPreviewAltEl.textContent = "Show best";
         btnPreviewAltEl.classList.toggle("hidden", !bestLine);
         explainActionsEl.classList.remove("hidden");
-      } else if (bestLine) {
+      } else if (bestLine || canRetry) {
         currentPreviewLines.primary = bestLine;
         currentPreviewLines.alt = null;
         btnPreviewLineEl.textContent = "Show best line";
+        btnPreviewLineEl.classList.toggle("hidden", !bestLine);
         btnPreviewAltEl.classList.add("hidden");
         explainActionsEl.classList.remove("hidden");
       } else {
+        btnPreviewLineEl.classList.remove("hidden");
         explainActionsEl.classList.add("hidden");
       }
     } else {
+      if (btnTryBestEl) btnTryBestEl.classList.add("hidden");
       explainBoxEl.classList.add("hidden");
     }
 
@@ -1194,7 +1566,8 @@
     const evalSideTxt = curEv ? formatEvalWithSide(curEv) : "";
     const isError = cls && (cls.key === "inaccuracy" || cls.key === "mistake" || cls.key === "blunder");
     if (isError && prevEv && prevEv.bestMoveSan) {
-      const lossTxt = cls.cpLoss > 0 ? ` (−${(cls.cpLoss / 100).toFixed(2)})` : "";
+      const lossStr = L.formatLossDisplay(cls, prevEv, curEv, move.color);
+      const lossTxt = lossStr ? ` (${lossStr})` : "";
       pvHeadlineEl.textContent = `Played ${move.san}${lossTxt} · ${evalSideTxt} · Best: ${prevEv.bestMoveSan}`;
       pvDepthEl.textContent = prevEv.depth ? `d${prevEv.depth}` : "";
       pvLineEl.textContent = `Best line: ${prevEv.pvSan && prevEv.pvSan.length ? prevEv.pvSan.join(" ") : prevEv.bestMoveSan}`;
@@ -1261,17 +1634,26 @@
     const ns = "http://www.w3.org/2000/svg";
     const rect = evalGraphEl.getBoundingClientRect();
     const W = rect.width > 40 ? Math.round(rect.width) : 600;
-    const H = rect.height > 20 ? Math.round(rect.height) : 112;
+    const H = rect.height > 20 ? Math.round(rect.height) : 98;
     evalGraphEl.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const midY = H / 2;
 
-    // Background split (black top, white area filled from bottom up to curve)
+    // Dark graph background matching UI
+    const bgRect = document.createElementNS(ns, "rect");
+    bgRect.setAttribute("x", "0");
+    bgRect.setAttribute("y", "0");
+    bgRect.setAttribute("width", String(W));
+    bgRect.setAttribute("height", String(H));
+    bgRect.setAttribute("fill", "var(--graph-bg)");
+    evalGraphEl.appendChild(bgRect);
+
+    // Faint zero line
     const midLine = document.createElementNS(ns, "line");
     midLine.setAttribute("x1", "0");
     midLine.setAttribute("y1", String(midY));
     midLine.setAttribute("x2", String(W));
     midLine.setAttribute("y2", String(midY));
-    midLine.setAttribute("stroke", "var(--graph-mid)");
+    midLine.setAttribute("stroke", "var(--graph-zero)");
     midLine.setAttribute("stroke-width", "1");
     midLine.setAttribute("stroke-dasharray", "3 3");
     evalGraphEl.appendChild(midLine);
@@ -1286,7 +1668,7 @@
     for (let ply = 0; ply <= totalPlies; ply++) {
       const ev = state.evals[ply];
       if (!ev) continue;
-      const pct = evalToPercent(ev); // 0..100 (100 = white winning)
+      const pct = L.evalToGraphPercent(ev); // tanh-scaled 0..100 (100 = White winning)
       const x = totalPlies > 0 ? (ply / totalPlies) * W : W / 2;
       const y = H - (pct / 100) * H;
       pts.push({ ply, x, y, ev });
@@ -1297,27 +1679,18 @@
       return;
     }
 
-    graphMetaEl.textContent = "Click anywhere to jump";
+    graphMetaEl.textContent = "Click or drag to jump";
 
-    // Dark top background area representing Black
-    const bgRect = document.createElementNS(ns, "rect");
-    bgRect.setAttribute("x", "0");
-    bgRect.setAttribute("y", "0");
-    bgRect.setAttribute("width", String(W));
-    bgRect.setAttribute("height", String(H));
-    bgRect.setAttribute("fill", "var(--graph-black)");
-    evalGraphEl.insertBefore(bgRect, midLine);
-
-    // White polygon from curve down to bottom
+    // Subtle filled advantage area anchored to the zero line (no bright white block)
     const areaCoords = [
-      `0,${H}`,
+      `${pts[0].x.toFixed(1)},${midY}`,
       ...pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`),
-      `${pts[pts.length - 1].x.toFixed(1)},${H}`,
+      `${pts[pts.length - 1].x.toFixed(1)},${midY}`,
     ].join(" ");
     const area = document.createElementNS(ns, "polygon");
     area.setAttribute("points", areaCoords);
-    area.setAttribute("fill", "var(--graph-white)");
-    evalGraphEl.insertBefore(area, midLine);
+    area.setAttribute("fill", "var(--graph-fill-pos)");
+    evalGraphEl.appendChild(area);
 
     // Crisp eval stroke
     const poly = document.createElementNS(ns, "polyline");
@@ -1327,7 +1700,8 @@
     );
     poly.setAttribute("fill", "none");
     poly.setAttribute("stroke", "var(--graph-line)");
-    poly.setAttribute("stroke-width", "1.6");
+    poly.setAttribute("stroke-width", "1.7");
+    poly.setAttribute("stroke-linejoin", "round");
     evalGraphEl.appendChild(poly);
 
     // Mistake & blunder dots
@@ -1377,6 +1751,7 @@
       stopReplay();
     }
     exitPreview(true);
+    exitRetryMode(true);
     const clamped = Math.max(0, Math.min(state.game.totalPlies, ply));
     if (clamped === state.currentPly) {
       renderAll(null);
@@ -1385,6 +1760,9 @@
     const prevFen = getFenForPly(state.currentPly);
     state.currentPly = clamped;
     renderAll(prevFen);
+    if (clamped > 0 && (!opts || !opts.silent)) {
+      playMoveSound(getMoveForPly(clamped), state.classifications[clamped]);
+    }
   }
 
   // --- SSE Review Control ---
@@ -1459,6 +1837,7 @@
 
       stopReplay();
       stopWatchLine();
+      exitRetryMode(true);
       state.game = data.game;
       state.evals = {};
       state.classifications = {};
@@ -1468,12 +1847,19 @@
       state.cached = Boolean(data.cached);
       state.totalPositions = data.game.positions.length;
       state.completedPositions = 0;
+      setSkeletonLoading(!data.cached && data.status !== "done");
+      setImportCollapsed(false);
 
       if (data.game.result && data.game.result !== "*") {
         gameResultBadgeEl.textContent = data.game.result;
         gameResultBadgeEl.classList.remove("hidden");
+        if (reviewSummaryBadgeEl) {
+          reviewSummaryBadgeEl.textContent = data.game.result;
+          reviewSummaryBadgeEl.classList.remove("hidden");
+        }
       } else {
         gameResultBadgeEl.classList.add("hidden");
+        if (reviewSummaryBadgeEl) reviewSummaryBadgeEl.classList.add("hidden");
       }
 
       if (Array.isArray(data.evaluations)) {
@@ -1492,6 +1878,10 @@
 
       if (data.cached || data.status === "done") {
         state.analyzing = false;
+        setSkeletonLoading(false);
+        const w = (data.game.headers && data.game.headers.White) || "White";
+        const b = (data.game.headers && data.game.headers.Black) || "Black";
+        setImportCollapsed(true, `${w} vs ${b}`);
         updateProgressUI(`Cached (${state.totalPositions} pos)`);
         setEnginePill("Ready · Cached", "ok");
         return;
@@ -1519,6 +1909,7 @@
 
     es.addEventListener("eval", (ev) => {
       if (state.activeJobId !== jobId) return;
+      setSkeletonLoading(false);
       const entry = JSON.parse(ev.data);
       ingestEval(entry);
       updateProgressUI(`${state.completedPositions} / ${state.totalPositions}`);
@@ -1528,10 +1919,14 @@
       if (state.activeJobId !== jobId) return;
       const payload = JSON.parse(ev.data);
       state.analyzing = false;
+      setSkeletonLoading(false);
       closeEventSource();
       const secs = (payload.elapsedMs / 1000).toFixed(1);
       updateProgressUI(payload.cached ? "Cached" : `Done in ${secs}s`);
       setEnginePill("Ready", "ok");
+      const w = (state.game && state.game.headers && state.game.headers.White) || "White";
+      const b = (state.game && state.game.headers && state.game.headers.Black) || "Black";
+      setImportCollapsed(true, `${w} vs ${b}`);
       renderMoveList();
       renderSummary();
       renderAll(null);
@@ -1540,6 +1935,7 @@
     es.addEventListener("cancelled", () => {
       if (state.activeJobId !== jobId) return;
       state.analyzing = false;
+      setSkeletonLoading(false);
       closeEventSource();
       updateProgressUI(`Cancelled (${state.completedPositions}/${state.totalPositions})`);
       setEnginePill("Ready", "ok");
@@ -1554,6 +1950,7 @@
         // Ignore parse failures on transport close
       }
       state.analyzing = false;
+      setSkeletonLoading(false);
       closeEventSource();
       importErrorEl.textContent = msg;
       updateProgressUI("Stopped");
@@ -1613,6 +2010,35 @@
   // --- Event wiring ---
   btnStartReviewEl.addEventListener("click", startReview);
   btnCancelReviewEl.addEventListener("click", cancelReview);
+  if (btnNewReviewEl) {
+    btnNewReviewEl.addEventListener("click", () => {
+      setImportCollapsed(false);
+      pgnInputEl.focus();
+    });
+  }
+  if (btnThemeEl) btnThemeEl.addEventListener("click", toggleTheme);
+  if (boardThemeSelectEl) {
+    boardThemeSelectEl.addEventListener("change", () => {
+      const val = boardThemeSelectEl.value;
+      if (val === "green" || val === "brown" || val === "blue") {
+        state.boardTheme = val;
+        savePref("chessreview_board_theme", val);
+        applyPreferences();
+      }
+    });
+  }
+  if (btnMuteEl) btnMuteEl.addEventListener("click", toggleMute);
+  if (btnShortcutsEl && shortcutsDialogEl) {
+    btnShortcutsEl.addEventListener("click", () => {
+      if (typeof shortcutsDialogEl.showModal === "function") shortcutsDialogEl.showModal();
+    });
+  }
+  if (btnCloseShortcutsEl && shortcutsDialogEl) {
+    btnCloseShortcutsEl.addEventListener("click", () => shortcutsDialogEl.close());
+  }
+  if (btnTryBestEl) btnTryBestEl.addEventListener("click", startRetryMode);
+  if (btnCritPrevEl) btnCritPrevEl.addEventListener("click", () => jumpCritical(-1));
+  if (btnCritNextEl) btnCritNextEl.addEventListener("click", () => jumpCritical(1));
 
   btnSampleEl.addEventListener("click", () => {
     pgnInputEl.value = SAMPLE_PGN;
@@ -1685,6 +2111,49 @@
   document.addEventListener("keydown", (ev) => {
     const tag = (ev.target && ev.target.tagName) || "";
     if (tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT") return;
+    if (ev.key === "Escape") {
+      if (shortcutsDialogEl && shortcutsDialogEl.open) {
+        shortcutsDialogEl.close();
+        return;
+      }
+      if (state.retry) {
+        ev.preventDefault();
+        exitRetryMode(false);
+        return;
+      }
+      if (state.preview) {
+        ev.preventDefault();
+        exitPreview(false);
+        return;
+      }
+      return;
+    }
+    if (ev.key === "?") {
+      if (shortcutsDialogEl && typeof shortcutsDialogEl.showModal === "function") {
+        ev.preventDefault();
+        if (shortcutsDialogEl.open) shortcutsDialogEl.close();
+        else shortcutsDialogEl.showModal();
+      }
+      return;
+    }
+    if (ev.key === "f" || ev.key === "F") {
+      ev.preventDefault();
+      state.flipped = !state.flipped;
+      renderAll(null);
+      return;
+    }
+    if (ev.key === "a" || ev.key === "A") {
+      ev.preventDefault();
+      state.alwaysArrow = !state.alwaysArrow;
+      chkAlwaysArrowEl.checked = state.alwaysArrow;
+      renderArrow();
+      return;
+    }
+    if (ev.key === "m" || ev.key === "M") {
+      ev.preventDefault();
+      toggleMute();
+      return;
+    }
     if (ev.code === "Space" || ev.key === " ") {
       if (state.game && state.game.totalPlies > 0) {
         ev.preventDefault();
@@ -1693,11 +2162,6 @@
       return;
     }
     if (state.preview) {
-      if (ev.key === "Escape") {
-        ev.preventDefault();
-        exitPreview(false);
-        return;
-      }
       if (ev.key === "ArrowLeft") {
         ev.preventDefault();
         stopWatchLine();
@@ -1718,6 +2182,12 @@
     } else if (ev.key === "ArrowRight") {
       ev.preventDefault();
       goToPly(state.currentPly + 1);
+    } else if (ev.key === "ArrowUp") {
+      ev.preventDefault();
+      jumpCritical(-1);
+    } else if (ev.key === "ArrowDown") {
+      ev.preventDefault();
+      jumpCritical(1);
     } else if (ev.key === "Home") {
       ev.preventDefault();
       goToPly(0);
@@ -1735,12 +2205,7 @@
     return Math.round(ratio * state.game.totalPlies);
   }
 
-  evalGraphEl.addEventListener("click", (ev) => {
-    if (!state.game) return;
-    goToPly(plyFromGraphEvent(ev));
-  });
-
-  evalGraphEl.addEventListener("mousemove", (ev) => {
+  function updateGraphTooltip(ev) {
     if (!state.game || state.game.totalPlies === 0) {
       graphTooltipEl.classList.add("hidden");
       return;
@@ -1758,9 +2223,27 @@
     const placeRight = relX < rect.width * 0.65;
     graphTooltipEl.style.left = placeRight ? `${Math.min(rect.width - 110, relX + 10)}px` : "auto";
     graphTooltipEl.style.right = placeRight ? "auto" : `${Math.max(8, rect.width - relX + 10)}px`;
+  }
+
+  evalGraphEl.addEventListener("pointerdown", (ev) => {
+    if (!state.game) return;
+    state.draggingGraph = true;
+    try { evalGraphEl.setPointerCapture(ev.pointerId); } catch {}
+    goToPly(plyFromGraphEvent(ev), { silent: true });
+    updateGraphTooltip(ev);
   });
 
-  evalGraphEl.addEventListener("mouseleave", () => {
+  evalGraphEl.addEventListener("pointermove", (ev) => {
+    updateGraphTooltip(ev);
+    if (state.draggingGraph && state.game) {
+      goToPly(plyFromGraphEvent(ev), { silent: true });
+    }
+  });
+
+  evalGraphEl.addEventListener("pointerup", () => { state.draggingGraph = false; });
+  evalGraphEl.addEventListener("pointercancel", () => { state.draggingGraph = false; });
+  evalGraphEl.addEventListener("pointerleave", () => {
+    state.draggingGraph = false;
     graphTooltipEl.classList.add("hidden");
   });
 
@@ -1772,6 +2255,7 @@
   }
 
   // Initial render
+  loadPreferences();
   renderAll(null);
   loadServerConfig();
 })();

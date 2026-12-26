@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-board="green">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,15 +13,26 @@
       <span id="engine-status" class="status-pill" aria-live="polite">Connecting…</span>
     </div>
     <div class="topbar-actions">
+      <label class="compact-select-label" for="board-theme-select">
+        <span class="sr-only">Board color theme</span>
+        <select id="board-theme-select" class="compact-select" aria-label="Board color theme" title="Board colors">
+          <option value="green">Green</option>
+          <option value="brown">Brown</option>
+          <option value="blue">Blue</option>
+        </select>
+      </label>
+      <button id="btn-theme" type="button" class="icon-btn" aria-label="Toggle dark or light theme" title="Switch theme">Light</button>
+      <button id="btn-mute" type="button" class="icon-btn" aria-label="Mute or unmute sounds" aria-pressed="false" title="Mute sounds (M)">Sound</button>
       <label class="toggle-pill" for="chk-show-badge">
         <input id="chk-show-badge" type="checkbox" checked>
-        <span>Show badge</span>
+        <span>Badge</span>
       </label>
       <label class="toggle-pill" for="chk-always-arrow">
         <input id="chk-always-arrow" type="checkbox">
-        <span>Always show best-move arrow</span>
+        <span>Arrow</span>
       </label>
-      <button id="btn-flip" type="button" aria-label="Flip board orientation">Flip Board</button>
+      <button id="btn-flip" type="button" aria-label="Flip board orientation (F)" title="Flip board (F)">Flip</button>
+      <button id="btn-shortcuts" type="button" class="icon-btn" aria-label="Keyboard shortcuts (?)" aria-haspopup="dialog" title="Keyboard shortcuts (?)">?</button>
     </div>
   </header>
 
@@ -32,19 +43,20 @@
           <span class="player-swatch" id="player-top-swatch" aria-hidden="true"></span>
           <span id="player-top-name" class="player-name">Black</span>
           <span id="player-top-elo" class="player-elo"></span>
+          <span id="player-top-turn" class="turn-pill hidden" aria-label="Side to move">To move</span>
         </div>
-        <span id="player-top-clock" class="player-clock"></span>
+        <span id="player-top-clock" class="player-clock" aria-label="Clock time"></span>
       </div>
 
       <div class="board-with-eval">
         <div class="eval-wrapper" aria-label="Evaluation bar">
           <div id="eval-bar" class="eval-bar" role="img" aria-label="Position evaluation">
             <div id="eval-fill" class="eval-fill"></div>
+            <span id="eval-score" class="eval-score" aria-live="polite">0.0</span>
           </div>
-          <div id="eval-score" class="eval-score">0.00</div>
         </div>
 
-        <div class="board-frame">
+        <div id="board-frame" class="board-frame">
           <div id="board" class="board" role="grid" aria-label="Chessboard"></div>
           <svg
             id="arrow-overlay"
@@ -63,7 +75,9 @@
             </defs>
             <g id="arrow-layer"></g>
           </svg>
+          <div id="pieces-layer" class="pieces-layer" aria-hidden="true"></div>
           <div id="badge-layer" class="badge-layer" aria-hidden="true"></div>
+          <div id="retry-banner" class="retry-banner hidden" role="status" aria-live="polite"></div>
         </div>
       </div>
 
@@ -72,49 +86,54 @@
           <span class="player-swatch" id="player-bottom-swatch" aria-hidden="true"></span>
           <span id="player-bottom-name" class="player-name">White</span>
           <span id="player-bottom-elo" class="player-elo"></span>
+          <span id="player-bottom-turn" class="turn-pill hidden" aria-label="Side to move">To move</span>
         </div>
-        <span id="player-bottom-clock" class="player-clock"></span>
+        <span id="player-bottom-clock" class="player-clock" aria-label="Clock time"></span>
       </div>
 
-      <div class="nav-bar" role="group" aria-label="Move navigation">
+      <div class="nav-bar" role="group" aria-label="Move navigation and playback">
         <button id="btn-first" type="button" title="First position (Home)" aria-label="First position">|&#9664;</button>
-        <button id="btn-prev" type="button" title="Previous move (Arrow Left)" aria-label="Previous move">&#9664;</button>
+        <button id="btn-prev" type="button" title="Previous move (Left arrow)" aria-label="Previous move">&#9664;</button>
         <button id="btn-play-pause" type="button" class="btn-play-pause" title="Play / Pause replay (Space)" aria-label="Play auto-replay" aria-pressed="false">&#9654; Play</button>
-        <button id="btn-next" type="button" title="Next move (Arrow Right)" aria-label="Next move">&#9654;</button>
+        <button id="btn-next" type="button" title="Next move (Right arrow)" aria-label="Next move">&#9654;</button>
         <button id="btn-last" type="button" title="Last move (End)" aria-label="Last move">&#9654;|</button>
+
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <button id="btn-crit-prev" type="button" class="btn-crit" title="Previous mistake or blunder (Up arrow)" aria-label="Previous critical moment">&#9650;!</button>
+        <button id="btn-crit-next" type="button" class="btn-crit" title="Next mistake or blunder (Down arrow)" aria-label="Next critical moment">&#9660;!</button>
+
         <span id="nav-status" class="nav-status">Start</span>
+
         <select id="speed-select" class="speed-select" title="Animation and playback speed" aria-label="Animation and playback speed">
           <option value="slow">Slow</option>
           <option value="normal" selected>Normal</option>
           <option value="fast">Fast</option>
         </select>
       </div>
-
-      <section class="card eval-graph-card" aria-label="Evaluation graph">
-        <div class="card-header-row">
-          <h2>Eval Graph</h2>
-          <span id="graph-meta" class="muted-note">Load a PGN to see turning points</span>
-        </div>
-        <div class="eval-graph-wrap">
-          <svg id="eval-graph" class="eval-graph" viewBox="0 0 600 124" preserveAspectRatio="none" role="img" aria-label="Game evaluation graph"></svg>
-          <div id="graph-tooltip" class="graph-tooltip hidden"></div>
-        </div>
-      </section>
     </section>
 
-    <aside class="side-panel" aria-label="PGN import, summary, and move list">
+    <aside class="side-panel" aria-label="PGN import, graph, summary, and move list">
       <section class="card card-collapsible">
+        <div id="import-collapsed-bar" class="import-collapsed-bar hidden">
+          <div class="collapsed-meta">
+            <span id="collapsed-title" class="collapsed-title">Review complete</span>
+            <span id="game-result-badge" class="result-badge hidden"></span>
+          </div>
+          <button id="btn-new-review" type="button" class="btn-primary btn-sm">New review</button>
+        </div>
+
         <details id="import-details" class="section-details" open>
           <summary class="section-summary">
             <span>Import PGN</span>
-            <span id="game-result-badge" class="result-badge hidden"></span>
+            <span id="review-summary-badge" class="result-badge hidden"></span>
           </summary>
           <div class="details-body">
             <textarea
               id="pgn-input"
               class="pgn-textarea"
-              rows="6"
-              placeholder="Paste Chess.com PGN (headers, {[%clk ...]}, comments, and moves)…"
+              rows="8"
+              placeholder="Paste Chess.com or Lichess PGN (headers, {[%clk ...]}, comments, and moves)…"
               aria-label="Paste PGN text"
               spellcheck="false"
             ></textarea>
@@ -138,7 +157,7 @@
             <div class="button-row">
               <button id="btn-start-review" type="button" class="btn-primary">Start Review</button>
               <button id="btn-cancel-review" type="button" class="btn-danger" disabled>Cancel</button>
-              <span id="review-status-text" class="review-status-text"></span>
+              <span id="review-status-text" class="review-status-text" aria-live="polite"></span>
             </div>
 
             <div id="progress-wrap" class="progress-wrap hidden" aria-label="Analysis progress">
@@ -150,11 +169,34 @@
         </details>
       </section>
 
+      <section class="card eval-graph-card" aria-label="Evaluation graph">
+        <div class="card-header-row">
+          <h2>Eval Graph</h2>
+          <span id="graph-meta" class="muted-note">Load a PGN to see turning points</span>
+        </div>
+        <div class="eval-graph-wrap">
+          <svg id="eval-graph" class="eval-graph" viewBox="0 0 600 104" preserveAspectRatio="none" role="img" aria-label="Game evaluation graph"></svg>
+          <div id="graph-tooltip" class="graph-tooltip hidden"></div>
+        </div>
+      </section>
+
       <section id="summary-card" class="card">
         <div class="card-header-row">
           <h2>Summary</h2>
           <span id="summary-meta" class="muted-note">White vs Black</span>
         </div>
+
+        <div class="accuracy-row" aria-label="Estimated accuracy">
+          <div class="accuracy-pill">
+            <span class="accuracy-side">White (est.)</span>
+            <span id="acc-w" class="accuracy-val">—</span>
+          </div>
+          <div class="accuracy-pill">
+            <span class="accuracy-side">Black (est.)</span>
+            <span id="acc-b" class="accuracy-val">—</span>
+          </div>
+        </div>
+
         <div id="summary-bars" class="summary-bars" aria-label="Classification proportion bars">
           <div class="summary-bar-row">
             <span class="summary-side-label">W</span>
@@ -165,28 +207,29 @@
             <div id="summary-bar-b" class="stacked-bar"></div>
           </div>
         </div>
+
         <div class="summary-grid" role="table" aria-label="Move classification counts">
           <div class="summary-head">Class</div>
           <div class="summary-head num">White</div>
           <div class="summary-head num">Black</div>
 
-          <div class="summary-label"><span class="cls-dot cls-best"></span>Best / Great</div>
+          <div class="summary-label"><span class="cls-icon-chip best" aria-hidden="true">★</span>Best / Great</div>
           <div id="sum-w-best" class="summary-val num">0</div>
           <div id="sum-b-best" class="summary-val num">0</div>
 
-          <div class="summary-label"><span class="cls-dot cls-good"></span>Good</div>
+          <div class="summary-label"><span class="cls-icon-chip good" aria-hidden="true">✓</span>Good</div>
           <div id="sum-w-good" class="summary-val num">0</div>
           <div id="sum-b-good" class="summary-val num">0</div>
 
-          <div class="summary-label"><span class="cls-dot cls-inaccuracy"></span>Inaccuracy <span class="glyph-hint">?!</span></div>
+          <div class="summary-label"><span class="cls-icon-chip inaccuracy" aria-hidden="true">?!</span>Inaccuracy</div>
           <div id="sum-w-inaccuracy" class="summary-val num">0</div>
           <div id="sum-b-inaccuracy" class="summary-val num">0</div>
 
-          <div class="summary-label"><span class="cls-dot cls-mistake"></span>Mistake <span class="glyph-hint">?</span></div>
+          <div class="summary-label"><span class="cls-icon-chip mistake" aria-hidden="true">?</span>Mistake</div>
           <div id="sum-w-mistake" class="summary-val num">0</div>
           <div id="sum-b-mistake" class="summary-val num">0</div>
 
-          <div class="summary-label"><span class="cls-dot cls-blunder"></span>Blunder <span class="glyph-hint">??</span></div>
+          <div class="summary-label"><span class="cls-icon-chip blunder" aria-hidden="true">??</span>Blunder</div>
           <div id="sum-w-blunder" class="summary-val num">0</div>
           <div id="sum-b-blunder" class="summary-val num">0</div>
         </div>
@@ -197,7 +240,16 @@
           <h2>Moves</h2>
           <span id="moves-meta" class="muted-note">0 plies</span>
         </div>
-        <div id="move-list" class="move-list" role="list" aria-label="Clickable game moves"></div>
+        <div class="move-list-wrap">
+          <div id="move-list" class="move-list" role="list" aria-label="Clickable game moves"></div>
+          <div id="move-list-skeleton" class="skeleton-list hidden" aria-hidden="true">
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+          </div>
+        </div>
+
         <div id="pv-panel" class="pv-panel">
           <div class="pv-header">
             <span id="pv-badge" class="pv-badge hidden"></span>
@@ -208,11 +260,12 @@
             <p id="explain-headline" class="explain-headline"></p>
             <p id="explain-best" class="explain-best hidden"></p>
             <div id="explain-actions" class="explain-actions hidden">
+              <button id="btn-try-best" type="button" class="btn-preview btn-try-best hidden">Try best move</button>
               <button id="btn-preview-line" type="button" class="btn-preview">Show line</button>
-              <button id="btn-preview-alt" type="button" class="btn-preview btn-preview-alt hidden">Best line</button>
+              <button id="btn-preview-alt" type="button" class="btn-preview btn-preview-alt hidden">Show best</button>
             </div>
           </div>
-          <div id="preview-bar" class="preview-bar hidden" role="region" aria-label="PV line preview controls">
+          <div id="preview-bar" class="preview-bar hidden" role="region" aria-label="Line preview controls">
             <span id="preview-label" class="preview-label">Preview</span>
             <div class="preview-controls">
               <button id="btn-pv-prev" type="button" aria-label="Previous preview move">&#9664;</button>
@@ -231,6 +284,27 @@
     </aside>
   </main>
 
+  <dialog id="shortcuts-dialog" class="shortcuts-dialog" aria-labelledby="shortcuts-title">
+    <div class="shortcuts-box">
+      <div class="shortcuts-header">
+        <h2 id="shortcuts-title">Keyboard Shortcuts</h2>
+        <button id="btn-close-shortcuts" type="button" aria-label="Close shortcuts dialog">&times;</button>
+      </div>
+      <dl class="shortcuts-grid">
+        <dt><kbd>&larr;</kbd> / <kbd>&rarr;</kbd></dt><dd>Previous / next move</dd>
+        <dt><kbd>Home</kbd> / <kbd>End</kbd></dt><dd>First / last position</dd>
+        <dt><kbd>&uarr;</kbd> / <kbd>&darr;</kbd></dt><dd>Previous / next mistake or blunder</dd>
+        <dt><kbd>Space</kbd></dt><dd>Play / pause auto-replay</dd>
+        <dt><kbd>F</kbd></dt><dd>Flip board orientation</dd>
+        <dt><kbd>A</kbd></dt><dd>Toggle best-move arrow</dd>
+        <dt><kbd>M</kbd></dt><dd>Mute / unmute sounds</dd>
+        <dt><kbd>Esc</kbd></dt><dd>Exit preview / retry / dialog</dd>
+        <dt><kbd>?</kbd></dt><dd>Open this shortcuts guide</dd>
+      </dl>
+    </div>
+  </dialog>
+
+  <script src="/ui_logic.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>

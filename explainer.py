@@ -551,14 +551,14 @@ def explain_move(
         if b_mate is not None and b_mate > 0 and not (a_mate is not None and a_mate > 0):
             n = max(1, int(round(b_mate)))
             best_san = pos_before.uci_to_san(best_uci) if best_uci else "the best move"
-            detail = f"Misses mate in {n} starting with {best_san}."
+            detail = f"Missed mate in {n} starting with {best_san}."
             tags.append("missed-mate")
         elif not (b_mate is not None and b_mate < 0) and (a_mate is not None and a_mate < 0):
             n = max(1, int(round(abs(a_mate))))
             if opp_san:
-                detail = f"Allows mate in {n} starting with {opp_san}."
+                detail = f"Allowed mate in {n} starting with {opp_san}."
             else:
-                detail = f"Allows a forced mate in {n}."
+                detail = f"Allowed mate in {n}."
             tags.append("allows-mate")
         elif b_mate is not None and b_mate > 0 and a_mate is not None and a_mate > 0 and a_mate > b_mate + 1:
             n_now = max(1, int(round(a_mate)))
