@@ -1,0 +1,13 @@
+{
+  "enginePath": "/path/to/your/uci-engine",
+  "host": "127.0.0.1",
+  "port": 8080,
+  "hashMb": 32,
+  "defaultMovetimeMs": 400,
+  "budgets": [
+    { "id": "fast", "label": "Fast", "movetimeMs": 150 },
+    { "id": "balanced", "label": "Balanced", "movetimeMs": 400 },
+    { "id": "deep", "label": "Deep", "movetimeMs": 1000 }
+  ],
+  "maxCacheEntries": 64
+}

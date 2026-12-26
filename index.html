@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChessReview — Local PGN Analysis</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>ChessReview</h1>
+      <span id="engine-status" class="status-pill" aria-live="polite">Connecting…</span>
+    </div>
+    <div class="topbar-actions">
+      <label class="toggle-pill" for="chk-show-badge">
+        <input id="chk-show-badge" type="checkbox" checked>
+        <span>Show badge</span>
+      </label>
+      <label class="toggle-pill" for="chk-always-arrow">
+        <input id="chk-always-arrow" type="checkbox">
+        <span>Always show best-move arrow</span>
+      </label>
+      <button id="btn-flip" type="button" aria-label="Flip board orientation">Flip Board</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="board-column" aria-label="Chessboard and evaluation">
+      <div id="player-top" class="player-bar">
+        <div class="player-meta">
+          <span class="player-swatch" id="player-top-swatch" aria-hidden="true"></span>
+          <span id="player-top-name" class="player-name">Black</span>
+          <span id="player-top-elo" class="player-elo"></span>
+        </div>
+        <span id="player-top-clock" class="player-clock"></span>
+      </div>
+
+      <div class="board-with-eval">
+        <div class="eval-wrapper" aria-label="Evaluation bar">
+          <div id="eval-bar" class="eval-bar" role="img" aria-label="Position evaluation">
+            <div id="eval-fill" class="eval-fill"></div>
+          </div>
+          <div id="eval-score" class="eval-score">0.00</div>
+        </div>
+
+        <div class="board-frame">
+          <div id="board" class="board" role="grid" aria-label="Chessboard"></div>
+          <svg
+            id="arrow-overlay"
+            class="arrow-overlay"
+            viewBox="0 0 800 800"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <marker id="arrow-head-error" markerWidth="4.2" markerHeight="4.2" refX="2.7" refY="2.1" orient="auto">
+                <polygon points="0 0, 4.2 2.1, 0 4.2" fill="var(--arrow-error)" />
+              </marker>
+              <marker id="arrow-head-best" markerWidth="4.2" markerHeight="4.2" refX="2.7" refY="2.1" orient="auto">
+                <polygon points="0 0, 4.2 2.1, 0 4.2" fill="var(--arrow-best)" />
+              </marker>
+            </defs>
+            <g id="arrow-layer"></g>
+          </svg>
+          <div id="badge-layer" class="badge-layer" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div id="player-bottom" class="player-bar">
+        <div class="player-meta">
+          <span class="player-swatch" id="player-bottom-swatch" aria-hidden="true"></span>
+          <span id="player-bottom-name" class="player-name">White</span>
+          <span id="player-bottom-elo" class="player-elo"></span>
+        </div>
+        <span id="player-bottom-clock" class="player-clock"></span>
+      </div>
+
+      <div class="nav-bar" role="group" aria-label="Move navigation">
+        <button id="btn-first" type="button" title="First position (Home)" aria-label="First position">|&#9664;</button>
+        <button id="btn-prev" type="button" title="Previous move (Arrow Left)" aria-label="Previous move">&#9664;</button>
+        <button id="btn-play-pause" type="button" class="btn-play-pause" title="Play / Pause replay (Space)" aria-label="Play auto-replay" aria-pressed="false">&#9654; Play</button>
+        <button id="btn-next" type="button" title="Next move (Arrow Right)" aria-label="Next move">&#9654;</button>
+        <button id="btn-last" type="button" title="Last move (End)" aria-label="Last move">&#9654;|</button>
+        <span id="nav-status" class="nav-status">Start</span>
+        <select id="speed-select" class="speed-select" title="Animation and playback speed" aria-label="Animation and playback speed">
+          <option value="slow">Slow</option>
+          <option value="normal" selected>Normal</option>
+          <option value="fast">Fast</option>
+        </select>
+      </div>
+
+      <section class="card eval-graph-card" aria-label="Evaluation graph">
+        <div class="card-header-row">
+          <h2>Eval Graph</h2>
+          <span id="graph-meta" class="muted-note">Load a PGN to see turning points</span>
+        </div>
+        <div class="eval-graph-wrap">
+          <svg id="eval-graph" class="eval-graph" viewBox="0 0 600 124" preserveAspectRatio="none" role="img" aria-label="Game evaluation graph"></svg>
+          <div id="graph-tooltip" class="graph-tooltip hidden"></div>
+        </div>
+      </section>
+    </section>
+
+    <aside class="side-panel" aria-label="PGN import, summary, and move list">
+      <section class="card card-collapsible">
+        <details id="import-details" class="section-details" open>
+          <summary class="section-summary">
+            <span>Import PGN</span>
+            <span id="game-result-badge" class="result-badge hidden"></span>
+          </summary>
+          <div class="details-body">
+            <textarea
+              id="pgn-input"
+              class="pgn-textarea"
+              rows="6"
+              placeholder="Paste Chess.com PGN (headers, {[%clk ...]}, comments, and moves)…"
+              aria-label="Paste PGN text"
+              spellcheck="false"
+            ></textarea>
+
+            <div class="import-toolbar">
+              <label class="file-btn" for="pgn-file">
+                Upload .pgn
+                <input id="pgn-file" type="file" accept=".pgn,.txt" class="sr-only">
+              </label>
+              <button id="btn-sample" type="button" class="btn-ghost">Load Sample</button>
+              <label class="budget-label" for="budget-select">
+                Budget
+                <select id="budget-select" aria-label="Engine analysis time budget">
+                  <option value="150">Fast · 150ms</option>
+                  <option value="400" selected>Balanced · 400ms</option>
+                  <option value="1000">Deep · 1000ms</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="button-row">
+              <button id="btn-start-review" type="button" class="btn-primary">Start Review</button>
+              <button id="btn-cancel-review" type="button" class="btn-danger" disabled>Cancel</button>
+              <span id="review-status-text" class="review-status-text"></span>
+            </div>
+
+            <div id="progress-wrap" class="progress-wrap hidden" aria-label="Analysis progress">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <div id="import-error" class="error-text" role="alert"></div>
+          </div>
+        </details>
+      </section>
+
+      <section id="summary-card" class="card">
+        <div class="card-header-row">
+          <h2>Summary</h2>
+          <span id="summary-meta" class="muted-note">White vs Black</span>
+        </div>
+        <div id="summary-bars" class="summary-bars" aria-label="Classification proportion bars">
+          <div class="summary-bar-row">
+            <span class="summary-side-label">W</span>
+            <div id="summary-bar-w" class="stacked-bar"></div>
+          </div>
+          <div class="summary-bar-row">
+            <span class="summary-side-label">B</span>
+            <div id="summary-bar-b" class="stacked-bar"></div>
+          </div>
+        </div>
+        <div class="summary-grid" role="table" aria-label="Move classification counts">
+          <div class="summary-head">Class</div>
+          <div class="summary-head num">White</div>
+          <div class="summary-head num">Black</div>
+
+          <div class="summary-label"><span class="cls-dot cls-best"></span>Best / Great</div>
+          <div id="sum-w-best" class="summary-val num">0</div>
+          <div id="sum-b-best" class="summary-val num">0</div>
+
+          <div class="summary-label"><span class="cls-dot cls-good"></span>Good</div>
+          <div id="sum-w-good" class="summary-val num">0</div>
+          <div id="sum-b-good" class="summary-val num">0</div>
+
+          <div class="summary-label"><span class="cls-dot cls-inaccuracy"></span>Inaccuracy <span class="glyph-hint">?!</span></div>
+          <div id="sum-w-inaccuracy" class="summary-val num">0</div>
+          <div id="sum-b-inaccuracy" class="summary-val num">0</div>
+
+          <div class="summary-label"><span class="cls-dot cls-mistake"></span>Mistake <span class="glyph-hint">?</span></div>
+          <div id="sum-w-mistake" class="summary-val num">0</div>
+          <div id="sum-b-mistake" class="summary-val num">0</div>
+
+          <div class="summary-label"><span class="cls-dot cls-blunder"></span>Blunder <span class="glyph-hint">??</span></div>
+          <div id="sum-w-blunder" class="summary-val num">0</div>
+          <div id="sum-b-blunder" class="summary-val num">0</div>
+        </div>
+      </section>
+
+      <section class="card moves-card">
+        <div class="card-header-row">
+          <h2>Moves</h2>
+          <span id="moves-meta" class="muted-note">0 plies</span>
+        </div>
+        <div id="move-list" class="move-list" role="list" aria-label="Clickable game moves"></div>
+        <div id="pv-panel" class="pv-panel">
+          <div class="pv-header">
+            <span id="pv-badge" class="pv-badge hidden"></span>
+            <span id="pv-headline" class="pv-headline">Select a move or start a review</span>
+            <span id="pv-depth" class="pv-depth"></span>
+          </div>
+          <div id="explain-box" class="explain-box hidden">
+            <p id="explain-headline" class="explain-headline"></p>
+            <p id="explain-best" class="explain-best hidden"></p>
+            <div id="explain-actions" class="explain-actions hidden">
+              <button id="btn-preview-line" type="button" class="btn-preview">Show line</button>
+              <button id="btn-preview-alt" type="button" class="btn-preview btn-preview-alt hidden">Best line</button>
+            </div>
+          </div>
+          <div id="preview-bar" class="preview-bar hidden" role="region" aria-label="PV line preview controls">
+            <span id="preview-label" class="preview-label">Preview</span>
+            <div class="preview-controls">
+              <button id="btn-pv-prev" type="button" aria-label="Previous preview move">&#9664;</button>
+              <span id="preview-step" class="preview-step">0/0</span>
+              <button id="btn-pv-next" type="button" aria-label="Next preview move">&#9654;</button>
+              <button id="btn-pv-exit" type="button" class="btn-pv-exit" aria-label="Exit line preview">Exit</button>
+            </div>
+          </div>
+          <div class="pv-line-row">
+            <div id="pv-line" class="pv-line">—</div>
+            <button id="btn-watch-line" type="button" class="btn-preview btn-watch-line hidden" title="Animate the first moves of the engine's line">Watch line</button>
+          </div>
+          <div id="move-comment" class="move-comment hidden"></div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
