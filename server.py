@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import signal
 import sys
 import threading
@@ -55,6 +56,58 @@ FAVICON_SVG = (
 )
 
 
+def friendly_no_engine_message() -> str:
+    return (
+        "No usable UCI chess engine was found. Choose one option:\n"
+        "  1. ChessEngine (custom C++ engine): run ./scripts/setup_engine.sh\n"
+        "  2. Stockfish: install it (e.g. 'brew install stockfish' on macOS or 'sudo apt install stockfish' on Debian/Ubuntu)\n"
+        "Or point ChessReview at any UCI engine via --engine <path>, CHESS_ENGINE_PATH, or \"enginePath\" in config.json."
+    )
+
+
+def _is_executable_file(raw_path: str | Path | None) -> bool:
+    if not raw_path:
+        return False
+    text = str(raw_path).strip()
+    if not text or text == PLACEHOLDER_ENGINE_PATH:
+        return False
+    p = Path(text)
+    return p.is_file() and os.access(p, os.X_OK)
+
+
+def discover_engine(
+    *,
+    cli_engine: str | None = None,
+    env_engine: str | None = None,
+    config_engine: str | None = None,
+    app_dir: Path | None = None,
+    which_fn: Any = shutil.which,
+) -> tuple[str | None, str | None]:
+    """Return (executable_path, source_label) for the first usable UCI engine.
+
+    Discovery priority:
+      1. --engine CLI flag
+      2. CHESS_ENGINE_PATH environment variable
+      3. enginePath in config.json
+      4. ./engines/ChessEngine/engine/build/engine
+      5. ../ChessEngine/engine/build/engine (sibling repo)
+      6. stockfish on PATH
+    """
+    base = app_dir if app_dir is not None else APP_DIR
+    candidates: list[tuple[str | None, str]] = [
+        (cli_engine, "--engine"),
+        (env_engine, "CHESS_ENGINE_PATH"),
+        (config_engine, "config.json"),
+        (str(base / "engines" / "ChessEngine" / "engine" / "build" / "engine"), "engines/ChessEngine"),
+        (str(base.parent / "ChessEngine" / "engine" / "build" / "engine"), "sibling ChessEngine"),
+        (which_fn("stockfish") if callable(which_fn) else None, "stockfish on PATH"),
+    ]
+    for raw_path, label in candidates:
+        if _is_executable_file(raw_path):
+            return str(Path(str(raw_path).strip()).resolve()), label
+    return None, None
+
+
 def load_config() -> dict[str, Any]:
     cfg: dict[str, Any] = {
         "enginePath": "",
@@ -71,27 +124,18 @@ def load_config() -> dict[str, Any]:
             loaded = json.load(fh)
         if isinstance(loaded, dict):
             cfg.update(loaded)
-    env_engine = os.environ.get("CHESS_ENGINE_PATH", "").strip()
-    if env_engine:
-        cfg["enginePath"] = env_engine
     return cfg
 
 
 def probe_engine_name(engine_path: str) -> tuple[bool, str | None, str | None]:
     if not engine_path or engine_path.strip() == PLACEHOLDER_ENGINE_PATH:
-        return (
-            False,
-            None,
-            "No UCI engine configured. Copy config.example.json to config.json and set "
-            '"enginePath", set CHESS_ENGINE_PATH, or pass --engine /path/to/engine.',
-        )
+        return False, None, friendly_no_engine_message()
     path = Path(engine_path)
     if not path.is_file():
         return (
             False,
             None,
-            f"Engine binary not found at {engine_path}. Set \"enginePath\" in config.json, "
-            "CHESS_ENGINE_PATH, or --engine /path/to/engine.",
+            f"Engine binary not found at {engine_path}. " + friendly_no_engine_message(),
         )
     if not os.access(path, os.X_OK):
         return False, None, f"Engine binary is not executable: {engine_path}"
@@ -101,7 +145,7 @@ def probe_engine_name(engine_path: str) -> tuple[bool, str | None, str | None]:
             client.isready(timeout=5.0)
             return True, client.id_name, None
     except Exception as exc:
-        return False, None, str(exc)
+        return False, None, f"Engine at {engine_path} did not respond to UCI: {exc}"
 
 
 @dataclass
@@ -652,7 +696,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="ChessReview — Local PGN Review Server")
     parser.add_argument("--host", default=cfg["host"], help="Bind address (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=int(cfg["port"]), help="Port (default: 8080)")
-    parser.add_argument("--engine", default=cfg["enginePath"], help="Path to UCI engine binary")
+    parser.add_argument("--engine", default=None, help="Path to UCI engine binary")
+    parser.add_argument("--engine-name", default=None, help="Optional display name for the engine")
     parser.add_argument(
         "--movetime",
         type=int,
@@ -661,12 +706,21 @@ def main() -> int:
     )
     args = parser.parse_args()
 
+    found_engine, engine_source = discover_engine(
+        cli_engine=args.engine,
+        env_engine=os.environ.get("CHESS_ENGINE_PATH", "").strip() or None,
+        config_engine=str(cfg.get("enginePath", "")).strip() or None,
+        app_dir=APP_DIR,
+    )
+
     cfg["host"] = args.host
     cfg["port"] = args.port
-    cfg["enginePath"] = args.engine
+    cfg["enginePath"] = found_engine or ""
     cfg["defaultMovetimeMs"] = args.movetime
 
     manager = ReviewManager(cfg)
+    if args.engine_name:
+        manager._engine_name = args.engine_name
     try:
         server = ThreadingHTTPServer((cfg["host"], int(cfg["port"])), make_handler(manager))
     except OSError as exc:
@@ -683,13 +737,12 @@ def main() -> int:
     signal.signal(signal.SIGINT, handle_signal)
     signal.signal(signal.SIGTERM, handle_signal)
 
-    status_note = (
-        f"{manager._engine_name} ({cfg['enginePath']})"
-        if manager._engine_ok
-        else f"UNAVAILABLE — {manager._engine_error}"
-    )
     print(f"ChessReview running at http://{cfg['host']}:{cfg['port']}")
-    print(f"Engine: {status_note}")
+    if manager._engine_ok:
+        display_name = args.engine_name or manager._engine_name
+        print(f"Engine: {display_name} ({cfg['enginePath']}) [via {engine_source}]")
+    else:
+        print(f"Engine: UNAVAILABLE\n{manager._engine_error}")
     try:
         server.serve_forever()
     finally:

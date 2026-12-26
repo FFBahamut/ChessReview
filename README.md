@@ -13,6 +13,74 @@ Built with only the Python standard library and vanilla HTML, CSS, and JavaScrip
   - [Stockfish](https://stockfishchess.org/), or
   - Any other UCI-compatible engine (such as a custom C++ engine)
 
+## Choose an Engine
+
+ChessReview does not bundle a chess engine binary. At startup, it automatically searches for the first usable executable in this order:
+
+1. `--engine <path>` CLI flag
+2. `CHESS_ENGINE_PATH` environment variable
+3. `"enginePath"` in `config.json` (copied from `config.example.json`)
+4. `./engines/ChessEngine/engine/build/engine` (created by `./scripts/setup_engine.sh`)
+5. `../ChessEngine/engine/build/engine` (sibling checkout)
+6. `stockfish` on `PATH`
+
+**Option A — Custom `ChessEngine` (optional):**
+- If the repository is private, request access from the author first (or supply a fork/mirror URL via `CHESSENGINE_REPO_URL`).
+- Requires `git`, `make`, and `clang++` (C++17). On macOS run `xcode-select --install`; on Debian/Ubuntu run `sudo apt install git make clang`.
+- Preview the steps without changing anything:
+  ```bash
+  ./scripts/setup_engine.sh --dry-run
+  ```
+- Clone, build (`make -C engine`), and verify the UCI handshake inside `./engines/ChessEngine` (git-ignored):
+  ```bash
+  ./scripts/setup_engine.sh
+  ```
+
+**Option B — Stockfish (recommended for strongest reviews):**
+- **macOS (Homebrew):** `brew install stockfish`
+- **Debian / Ubuntu:** `sudo apt install stockfish`
+- **Windows:** download the official Stockfish binary from https://stockfishchess.org/download/ and note the path to `stockfish.exe`.
+
+> **Strength note:** Review labels and evaluations depend on the strength of the engine you choose. **Stockfish is much stronger** than a hobby engine; `ChessEngine` is a custom C++17 engine that is fun, fast, and clean to explore, while Stockfish gives deeper tactical accuracy.
+
+**Windows note:** `run.sh` and `scripts/setup_engine.sh` are bash scripts. On Windows, run the server directly with Python:
+```powershell
+python server.py --engine C:\path\to\stockfish.exe
+```
+Building `ChessEngine` on Windows requires a C++17 compiler and CMake (or Make).
+
+### Example `config.json` options
+
+Copy `config.example.json` to `config.json` (git-ignored so local paths stay private) and edit `"enginePath"`:
+
+```bash
+cp config.example.json config.json
+```
+
+```json
+{
+  "enginePath": "/opt/homebrew/bin/stockfish",
+  "host": "127.0.0.1",
+  "port": 8080,
+  "hashMb": 32,
+  "defaultMovetimeMs": 400
+}
+```
+
+Examples for overriding without editing `config.json`:
+```bash
+# 1. CLI flag (highest priority)
+./run.sh --engine /path/to/engine
+# Optional custom display name in the startup log and UI header:
+./run.sh --engine /path/to/engine --engine-name "Stockfish"
+
+# 2. Environment variable
+CHESS_ENGINE_PATH=/path/to/engine ./run.sh
+
+# 3. Automatic discovery (if ./engines/ChessEngine, ../ChessEngine, or stockfish on PATH exists)
+./run.sh
+```
+
 ## Setup & Run
 
 1. **Clone this repository:**
@@ -21,33 +89,9 @@ Built with only the Python standard library and vanilla HTML, CSS, and JavaScrip
    cd ChessReview
    ```
 
-2. **Install a UCI chess engine** (if you don't already have one):
-   - **macOS (Homebrew):** `brew install stockfish`
-     - Common path: `/opt/homebrew/bin/stockfish` (Apple Silicon) or `/usr/local/bin/stockfish` (Intel)
-   - **Debian / Ubuntu:** `sudo apt install stockfish`
-     - Common path: `/usr/games/stockfish`
-   - **Windows:** download the Stockfish binary and note the path to `stockfish.exe`
-   - **Custom UCI engine:** point `enginePath` to your compiled executable
+2. **Choose an engine** (see [Choose an Engine](#choose-an-engine) above).
 
-3. **Create your local config file** (git-ignored so personal paths stay out of commits):
-   ```bash
-   cp config.example.json config.json
-   ```
-   Edit `config.json` and set `"enginePath"` to the path of your UCI engine binary:
-   ```json
-   {
-     "enginePath": "/opt/homebrew/bin/stockfish",
-     "host": "127.0.0.1",
-     "port": 8080,
-     "hashMb": 32,
-     "defaultMovetimeMs": 400
-   }
-   ```
-   You can also override the engine path without creating `config.json`:
-   - Environment variable: `CHESS_ENGINE_PATH=/path/to/engine ./run.sh`
-   - CLI flag: `./run.sh --engine /path/to/engine`
-
-4. **Start the local server:**
+3. **Start the local server:**
    ```bash
    ./run.sh
    ```
@@ -60,7 +104,7 @@ Built with only the Python standard library and vanilla HTML, CSS, and JavaScrip
    ./run.sh --port 8090
    ```
 
-5. **Open the app in your browser:**
+4. **Open the app in your browser:**
    ```
    http://127.0.0.1:8080
    ```
@@ -106,7 +150,12 @@ ChessReview binds strictly to **`127.0.0.1`** by default and runs completely loc
 
 ## Troubleshooting
 
-- **Engine not found / unavailable:** Make sure the path in `config.json` (or `CHESS_ENGINE_PATH` / `--engine`) points to an executable UCI engine file. Run `which stockfish` on macOS/Linux to find it, and ensure the file has execute permissions (`chmod +x /path/to/engine`).
+- **Engine not found:** Run `./scripts/setup_engine.sh` to build `ChessEngine` into `./engines/ChessEngine`, install Stockfish (`brew install stockfish` / `sudo apt install stockfish`), or pass `--engine /path/to/engine` (or set `CHESS_ENGINE_PATH` / `"enginePath"` in `config.json`). Ensure the file exists and is executable (`chmod +x /path/to/engine`).
+- **Engine does not answer UCI:** Verify the configured path points to a **UCI** chess engine binary (not a directory, wrapper script expecting extra arguments, or GUI app). Test it manually with:
+  ```bash
+  printf 'uci\nisready\nquit\n' | /path/to/engine
+  ```
+  It should print `uciok` and `readyok`.
 - **Port already in use:** Stop the existing server process or launch on another port with `./run.sh --port 8090`.
 - **Analysis feels slow:** Choose **Fast · 150ms** in the budget selector. Results are cached in memory for the current session so jumping back to a previously reviewed game is instant.
 
