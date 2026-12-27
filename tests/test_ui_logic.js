@@ -123,5 +123,5 @@
   assertEq(L.checkRetryMove("f2f3", "e2e4", "f2f3").status, "same-blunder", "replayed game blunder");
   assertEq(L.checkRetryMove("d2d3", "e2e4", "f2f3").status, "wrong", "other wrong move");
 
-  print("UI_LOGIC_TESTS_PASSED: " + passed + " assertions");
+  (typeof print === "function" ? print : console.log)("UI_LOGIC_TESTS_PASSED: " + passed + " assertions");
 })();
