@@ -4,6 +4,17 @@ All notable changes to ChessReview are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Made `tests/test_ui_logic.js` output portable across both JavaScriptCore (`print`) and Node.js (`console.log`) so CI passes on Node.
+
+### Added
+- Original SVG brand assets: `docs/images/logo.svg`, `logo-light.svg`, `logo-wordmark.svg`, `logo-wordmark-light.svg`, and `social-preview.svg` (1280×640).
+- Pure-SVG animated demo (`docs/images/chessreview-demo.svg`) with `prefers-reduced-motion` static fallback, driven by a real-engine snapshot (`docs/data/sample-review.json`) of the built-in fake sample game.
+- `scripts/make_readme_animation.py` (`--analyze` and SVG build modes) with self-checks comparing plies, classifications, and accuracy against the JSON snapshot.
+- Redesigned `README.md` with dark/light `<picture>` hero, animated demo caption, and Mermaid data-flow diagram.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added

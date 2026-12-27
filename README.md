@@ -1,13 +1,37 @@
-# ChessReview
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-wordmark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/logo-wordmark-light.svg">
+    <img src="docs/images/logo-wordmark.svg" alt="ChessReview" width="320">
+  </picture>
+</p>
 
-**Local-first post-game chess review — engine analysis, move classification, eval graph, plain-English explanations, and retry mode. Works with any UCI engine.**
+<p align="center">
+  <strong>Local-first post-game chess review — engine analysis, move classification, eval graph, plain-English explanations, and retry mode. Works with any UCI engine.</strong>
+</p>
 
-![CI](https://github.com/FFBahamut/ChessReview/actions/workflows/ci.yml/badge.svg)
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
-![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)
-![Local-first / No Dependencies](https://img.shields.io/badge/dependencies-none%20(stdlib)-22c55e.svg)
+<p align="center">
+  <img src="https://github.com/FFBahamut/ChessReview/actions/workflows/ci.yml/badge.svg" alt="CI">
+  <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT">
+  <img src="https://img.shields.io/badge/python-3.10%2B-3776AB.svg" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/dependencies-none%20(stdlib)-22c55e.svg" alt="Local-first / No Dependencies">
+</p>
 
-> **Screenshot:** _Placeholder — add a screenshot of a reviewed sample game at `docs/images/review.png`._
+<p align="center">
+  <a href="#features">Features</a> &middot;
+  <a href="#quick-start">Quick start</a> &middot;
+  <a href="#choose-an-engine">Choose an engine</a> &middot;
+  <a href="#how-it-works">How it works</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/chessreview-demo.svg" alt="Animated ChessReview demo showing a full review of the built-in sample game" width="900">
+</p>
+<p align="center">
+  <em>Rendered as pure SVG from a real ChessReview analysis of the built-in fake sample game (not a screen recording).</em>
+</p>
+
+---
 
 ## Features
 
@@ -126,8 +150,18 @@ CHESS_ENGINE_PATH=/path/to/engine ./run.sh
 
 ## How It Works
 
+```mermaid
+flowchart LR
+  PGN["PGN Text / File"] --> Server["server.py (127.0.0.1)"]
+  Server --> Core["chess_core.py (parse & FENs)"]
+  Core --> Engine["Local UCI Engine (via uci_client.py)"]
+  Engine --> Explain["explainer.py (Why? notes & PV)"]
+  Explain --> SSE["SSE Stream → Browser UI"]
+  SSE --> Classify["ui_logic.js (win%, eval graph, retry)"]
+```
+
 - **Engine analysis:** For each position, the Python server sends `position fen <fen>` and `go movetime <ms>` to your UCI engine subprocess. Centipawn and mate scores are normalized to **White's perspective**, streamed over SSE, and cached in memory by canonical game hash + budget.
-- **Move classification:** Uses the logistic win-probability curve `winPct = 50 + 50 * (2 / (1 + exp(-0.00368208 * cp)) - 1)` so fluctuations when already winning far ahead don't trigger false blunders (`<= 2%` Best, `<= 5%` Good, `<= 10%` Inaccuracy, `<= 20%` Mistake, `> 20%` or mate/win flip Blunder).
+- **Move classification:** Uses the logistic win-probability curve `winPct = 50 + 50 * (2 / (1 + exp(-0.00368208 * cp)) - 1)` so fluctuations when already far ahead don't trigger false blunders (`<= 2%` Best, `<= 5%` Good, `<= 10%` Inaccuracy, `<= 20%` Mistake, `> 20%` or mate/win flip Blunder).
 - **Mate display & eval graph:** Evaluations display as `M7` / `-M7` for mates and signed 1-decimal centipawns (`+1.6`, `-0.8`, `0.0`). The Eval Graph applies tanh display scaling (`50 + 46 * tanh(cp / 400)`) so opening nuances stay clear while mates sit at the edges.
 - **Estimated accuracy:** Derived solely from per-move centipawn loss: `clamp(0, 100, 103.1668 * exp(-0.004354 * cpl) - 3.1669)` (mate pseudo-cp swings capped at `600 cp`).
 - **Explanations:** A deterministic offline analyzer walks the board deltas and PV lines to explain mate threats, hanging pieces, forks, castling, development, and center control.
@@ -149,9 +183,12 @@ ChessReview/
 ├── config.example.json        # Example config (copy to git-ignored config.json)
 ├── run.sh                     # Launcher script (--port, --host, --engine, --movetime)
 ├── scripts/
-│   └── setup_engine.sh        # Optional helper to clone, build & verify ChessEngine
+│   ├── setup_engine.sh        # Optional helper to clone, build & verify ChessEngine
+│   └── make_readme_animation.py # Regenerates sample-review.json & chessreview-demo.svg
 ├── docs/
-│   └── ARCHITECTURE.md        # Plain-English architecture & data flow
+│   ├── ARCHITECTURE.md        # Plain-English architecture & data flow
+│   ├── data/sample-review.json # Committed real-engine review of the fake sample game
+│   └── images/                # Original SVG logo, wordmark, social preview & demo
 ├── tests/
 │   ├── test_smoke.py          # Engine-free import, PGN parsing & checkmate smoke tests
 │   ├── test_logic.py          # Mate-loss explainer wording unit tests
@@ -197,5 +234,5 @@ See [SECURITY.md](SECURITY.md) for vulnerability reporting and security notes.
 ## Credits & Licence
 
 - Released under the **MIT License** — see [LICENSE](LICENSE).
-- Inline SVG pieces and Web Audio synthesized sound effects are original and self-contained (zero third-party assets).
+- Inline SVG pieces, brand marks, animated demo, and Web Audio synthesized sound effects are original and self-contained (zero third-party assets).
 - Works with any external UCI chess engine (not bundled).

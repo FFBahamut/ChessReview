@@ -1,0 +1,2084 @@
+{
+  "budget": "Balanced",
+  "movetimeMs": 400,
+  "engineName": "ChessEngine",
+  "engineSource": "config.json",
+  "game": {
+    "headers": {
+      "Event": "Live Chess",
+      "Site": "Chess.com",
+      "Date": "2026.12.20",
+      "White": "PlayerOne",
+      "Black": "OpponentTwo",
+      "WhiteElo": "1520",
+      "BlackElo": "1495",
+      "Result": "1-0"
+    },
+    "initialFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "result": "1-0",
+    "pgnHash": "ac6d6ae9a4bcbb27",
+    "totalPlies": 25,
+    "positions": [
+      "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+      "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+      "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+      "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+      "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+      "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 0 5",
+      "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 1 6",
+      "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 b - - 2 6",
+      "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7",
+      "r1bq1rk1/ppp2ppp/2np1n2/2b1p1B1/2B1P3/2NP1N2/PPP2PPP/R2Q1RK1 b - - 1 7",
+      "r1bq1rk1/ppp2pp1/2np1n1p/2b1p1B1/2B1P3/2NP1N2/PPP2PPP/R2Q1RK1 w - - 0 8",
+      "r1bq1rk1/ppp2pp1/2np1n1p/2b1p3/2B1P2B/2NP1N2/PPP2PPP/R2Q1RK1 b - - 1 8",
+      "r1bq1rk1/ppp2p2/2np1n1p/2b1p1p1/2B1P2B/2NP1N2/PPP2PPP/R2Q1RK1 w - g6 0 9",
+      "r1bq1rk1/ppp2p2/2np1n1p/2b1p1N1/2B1P2B/2NP4/PPP2PPP/R2Q1RK1 b - - 0 9",
+      "r1bq1rk1/ppp2p2/2np1n2/2b1p1p1/2B1P2B/2NP4/PPP2PPP/R2Q1RK1 w - - 0 10",
+      "r1bq1rk1/ppp2p2/2np1n2/2b1p1B1/2B1P3/2NP4/PPP2PPP/R2Q1RK1 b - - 0 10",
+      "r1bq1r2/ppp2pk1/2np1n2/2b1p1B1/2B1P3/2NP4/PPP2PPP/R2Q1RK1 w - - 1 11",
+      "r1bq1r2/ppp2pk1/2np1n2/2bNp1B1/2B1P3/3P4/PPP2PPP/R2Q1RK1 b - - 2 11",
+      "r1bq1r2/ppp2pk1/2np4/2bnp1B1/2B1P3/3P4/PPP2PPP/R2Q1RK1 w - - 0 12",
+      "r1bB1r2/ppp2pk1/2np4/2bnp3/2B1P3/3P4/PPP2PPP/R2Q1RK1 b - - 0 12",
+      "r1bB1r2/ppp2pk1/2np4/2b1p3/2B1Pn2/3P4/PPP2PPP/R2Q1RK1 w - - 1 13",
+      "r1b2r2/ppp2pk1/2np4/2b1p1B1/2B1Pn2/3P4/PPP2PPP/R2Q1RK1 b - - 2 13"
+    ],
+    "moves": [
+      {
+        "ply": 1,
+        "san": "e4",
+        "uci": "e2e4",
+        "fenAfter": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+        "color": "w",
+        "moveNumber": 1,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:09:58",
+        "comment": null
+      },
+      {
+        "ply": 2,
+        "san": "e5",
+        "uci": "e7e5",
+        "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2",
+        "color": "b",
+        "moveNumber": 1,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:09:57",
+        "comment": null
+      },
+      {
+        "ply": 3,
+        "san": "Nf3",
+        "uci": "g1f3",
+        "fenAfter": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+        "color": "w",
+        "moveNumber": 2,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:09:55",
+        "comment": null
+      },
+      {
+        "ply": 4,
+        "san": "Nc6",
+        "uci": "b8c6",
+        "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+        "color": "b",
+        "moveNumber": 2,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:09:54",
+        "comment": null
+      },
+      {
+        "ply": 5,
+        "san": "Bc4",
+        "uci": "f1c4",
+        "fenAfter": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+        "color": "w",
+        "moveNumber": 3,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:09:51",
+        "comment": null
+      },
+      {
+        "ply": 6,
+        "san": "Bc5",
+        "uci": "f8c5",
+        "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+        "color": "b",
+        "moveNumber": 3,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:09:49",
+        "comment": null
+      },
+      {
+        "ply": 7,
+        "san": "O-O",
+        "uci": "e1g1",
+        "fenAfter": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+        "color": "w",
+        "moveNumber": 4,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:09:44",
+        "comment": null
+      },
+      {
+        "ply": 8,
+        "san": "Nf6",
+        "uci": "g8f6",
+        "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+        "color": "b",
+        "moveNumber": 4,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:09:41",
+        "comment": null
+      },
+      {
+        "ply": 9,
+        "san": "d3",
+        "uci": "d2d3",
+        "fenAfter": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 0 5",
+        "color": "w",
+        "moveNumber": 5,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:09:38",
+        "comment": null
+      },
+      {
+        "ply": 10,
+        "san": "O-O",
+        "uci": "e8g8",
+        "fenAfter": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 1 6",
+        "color": "b",
+        "moveNumber": 5,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:09:34",
+        "comment": null
+      },
+      {
+        "ply": 11,
+        "san": "Nc3",
+        "uci": "b1c3",
+        "fenAfter": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 b - - 2 6",
+        "color": "w",
+        "moveNumber": 6,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:09:30",
+        "comment": null
+      },
+      {
+        "ply": 12,
+        "san": "d6",
+        "uci": "d7d6",
+        "fenAfter": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7",
+        "color": "b",
+        "moveNumber": 6,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:09:27",
+        "comment": null
+      },
+      {
+        "ply": 13,
+        "san": "Bg5",
+        "uci": "c1g5",
+        "fenAfter": "r1bq1rk1/ppp2ppp/2np1n2/2b1p1B1/2B1P3/2NP1N2/PPP2PPP/R2Q1RK1 b - - 1 7",
+        "color": "w",
+        "moveNumber": 7,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:09:21",
+        "comment": null
+      },
+      {
+        "ply": 14,
+        "san": "h6",
+        "uci": "h7h6",
+        "fenAfter": "r1bq1rk1/ppp2pp1/2np1n1p/2b1p1B1/2B1P3/2NP1N2/PPP2PPP/R2Q1RK1 w - - 0 8",
+        "color": "b",
+        "moveNumber": 7,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:09:16",
+        "comment": null
+      },
+      {
+        "ply": 15,
+        "san": "Bh4",
+        "uci": "g5h4",
+        "fenAfter": "r1bq1rk1/ppp2pp1/2np1n1p/2b1p3/2B1P2B/2NP1N2/PPP2PPP/R2Q1RK1 b - - 1 8",
+        "color": "w",
+        "moveNumber": 8,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:09:12",
+        "comment": null
+      },
+      {
+        "ply": 16,
+        "san": "g5",
+        "uci": "g7g5",
+        "fenAfter": "r1bq1rk1/ppp2p2/2np1n1p/2b1p1p1/2B1P2B/2NP1N2/PPP2PPP/R2Q1RK1 w - g6 0 9",
+        "color": "b",
+        "moveNumber": 8,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:09:05",
+        "comment": "A risky push weakening the kingside."
+      },
+      {
+        "ply": 17,
+        "san": "Nxg5",
+        "uci": "f3g5",
+        "fenAfter": "r1bq1rk1/ppp2p2/2np1n1p/2b1p1N1/2B1P2B/2NP4/PPP2PPP/R2Q1RK1 b - - 0 9",
+        "color": "w",
+        "moveNumber": 9,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:08:52",
+        "comment": null
+      },
+      {
+        "ply": 18,
+        "san": "hxg5",
+        "uci": "h6g5",
+        "fenAfter": "r1bq1rk1/ppp2p2/2np1n2/2b1p1p1/2B1P2B/2NP4/PPP2PPP/R2Q1RK1 w - - 0 10",
+        "color": "b",
+        "moveNumber": 9,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:08:48",
+        "comment": null
+      },
+      {
+        "ply": 19,
+        "san": "Bxg5",
+        "uci": "h4g5",
+        "fenAfter": "r1bq1rk1/ppp2p2/2np1n2/2b1p1B1/2B1P3/2NP4/PPP2PPP/R2Q1RK1 b - - 0 10",
+        "color": "w",
+        "moveNumber": 10,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:08:45",
+        "comment": null
+      },
+      {
+        "ply": 20,
+        "san": "Kg7",
+        "uci": "g8g7",
+        "fenAfter": "r1bq1r2/ppp2pk1/2np1n2/2b1p1B1/2B1P3/2NP4/PPP2PPP/R2Q1RK1 w - - 1 11",
+        "color": "b",
+        "moveNumber": 10,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:08:31",
+        "comment": null
+      },
+      {
+        "ply": 21,
+        "san": "Nd5",
+        "uci": "c3d5",
+        "fenAfter": "r1bq1r2/ppp2pk1/2np1n2/2bNp1B1/2B1P3/3P4/PPP2PPP/R2Q1RK1 b - - 2 11",
+        "color": "w",
+        "moveNumber": 11,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:08:22",
+        "comment": null
+      },
+      {
+        "ply": 22,
+        "san": "Nxd5",
+        "uci": "f6d5",
+        "fenAfter": "r1bq1r2/ppp2pk1/2np4/2bnp1B1/2B1P3/3P4/PPP2PPP/R2Q1RK1 w - - 0 12",
+        "color": "b",
+        "moveNumber": 11,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:08:05",
+        "comment": null
+      },
+      {
+        "ply": 23,
+        "san": "Bxd8",
+        "uci": "g5d8",
+        "fenAfter": "r1bB1r2/ppp2pk1/2np4/2bnp3/2B1P3/3P4/PPP2PPP/R2Q1RK1 b - - 0 12",
+        "color": "w",
+        "moveNumber": 12,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:08:02",
+        "comment": null
+      },
+      {
+        "ply": 24,
+        "san": "Nf4",
+        "uci": "d5f4",
+        "fenAfter": "r1bB1r2/ppp2pk1/2np4/2b1p3/2B1Pn2/3P4/PPP2PPP/R2Q1RK1 w - - 1 13",
+        "color": "b",
+        "moveNumber": 12,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:07:50",
+        "comment": null
+      },
+      {
+        "ply": 25,
+        "san": "Bg5",
+        "uci": "d8g5",
+        "fenAfter": "r1b2r2/ppp2pk1/2np4/2b1p1B1/2B1Pn2/3P4/PPP2PPP/R2Q1RK1 b - - 2 13",
+        "color": "w",
+        "moveNumber": 13,
+        "inCheck": false,
+        "isCheckmate": false,
+        "clock": "0:07:40",
+        "comment": null
+      }
+    ]
+  },
+  "evals": [
+    {
+      "ply": 0,
+      "evalCp": 15,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "e2e4",
+      "bestMoveSan": "e4",
+      "pvSan": [
+        "e4",
+        "d5",
+        "exd5",
+        "Nf6",
+        "Nf3",
+        "e6",
+        "Nc3",
+        "exd5",
+        "Qe2+",
+        "Be7",
+        "d4",
+        "Nc6"
+      ],
+      "pvUci": [
+        "e2e4",
+        "d7d5",
+        "e4d5",
+        "g8f6",
+        "g1f3",
+        "e7e6",
+        "b1c3",
+        "e6d5",
+        "d1e2",
+        "f8e7",
+        "d2d4",
+        "b8c6"
+      ],
+      "depth": 12,
+      "nps": 1770536,
+      "timeMs": 235,
+      "terminal": null
+    },
+    {
+      "ply": 1,
+      "evalCp": 46,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "d7d5",
+      "bestMoveSan": "d5",
+      "pvSan": [
+        "d5",
+        "exd5",
+        "Nf6",
+        "Nf3",
+        "e6",
+        "dxe6",
+        "Bxe6",
+        "d4",
+        "c5",
+        "Be3",
+        "Nc6",
+        "dxc5"
+      ],
+      "pvUci": [
+        "d7d5",
+        "e4d5",
+        "g8f6",
+        "g1f3",
+        "e7e6",
+        "d5e6",
+        "c8e6",
+        "d2d4",
+        "c7c5",
+        "c1e3",
+        "b8c6",
+        "d4c5"
+      ],
+      "depth": 12,
+      "nps": 1731975,
+      "timeMs": 280,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Controls the center with e4.",
+        "bestReason": "",
+        "tags": [
+          "center"
+        ],
+        "punishmentLine": null,
+        "bestLine": null
+      }
+    },
+    {
+      "ply": 2,
+      "evalCp": 29,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "g1f3",
+      "bestMoveSan": "Nf3",
+      "pvSan": [
+        "Nf3",
+        "Nc6",
+        "d4",
+        "exd4",
+        "Nxd4",
+        "Qe7",
+        "f3",
+        "Nxd4",
+        "Qxd4",
+        "Qc5",
+        "c3",
+        "Nf6"
+      ],
+      "pvUci": [
+        "g1f3",
+        "b8c6",
+        "d2d4",
+        "e5d4",
+        "f3d4",
+        "d8e7",
+        "f2f3",
+        "c6d4",
+        "d1d4",
+        "e7c5",
+        "c2c3",
+        "g8f6"
+      ],
+      "depth": 12,
+      "nps": 1747995,
+      "timeMs": 203,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Controls the center with e5.",
+        "bestReason": "",
+        "tags": [
+          "center"
+        ],
+        "punishmentLine": null,
+        "bestLine": {
+          "label": "Best line",
+          "baseFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+          "uci": [
+            "d7d5",
+            "e4d5",
+            "g8f6",
+            "g1f3",
+            "e7e6",
+            "d5e6"
+          ],
+          "san": [
+            "d5",
+            "exd5",
+            "Nf6",
+            "Nf3",
+            "e6",
+            "dxe6"
+          ]
+        }
+      }
+    },
+    {
+      "ply": 3,
+      "evalCp": 24,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "b8c6",
+      "bestMoveSan": "Nc6",
+      "pvSan": [
+        "Nc6",
+        "d4",
+        "exd4",
+        "c3",
+        "Nf6",
+        "e5",
+        "Ne4",
+        "Bd3",
+        "d5",
+        "exd6",
+        "Nxd6",
+        "Nxd4"
+      ],
+      "pvUci": [
+        "b8c6",
+        "d2d4",
+        "e5d4",
+        "c2c3",
+        "g8f6",
+        "e4e5",
+        "f6e4",
+        "f1d3",
+        "d7d5",
+        "e5d6",
+        "e4d6",
+        "f3d4"
+      ],
+      "depth": 13,
+      "nps": 1686931,
+      "timeMs": 363,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Develops the knight toward the center.",
+        "bestReason": "",
+        "tags": [
+          "development"
+        ],
+        "punishmentLine": null,
+        "bestLine": null
+      }
+    },
+    {
+      "ply": 4,
+      "evalCp": 52,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "d2d4",
+      "bestMoveSan": "d4",
+      "pvSan": [
+        "d4",
+        "exd4",
+        "Nxd4",
+        "Nf6",
+        "Nxc6",
+        "dxc6",
+        "Qxd8+",
+        "Kxd8",
+        "Nc3",
+        "Bd6",
+        "Bg5",
+        "Re8"
+      ],
+      "pvUci": [
+        "d2d4",
+        "e5d4",
+        "f3d4",
+        "g8f6",
+        "d4c6",
+        "d7c6",
+        "d1d8",
+        "e8d8",
+        "b1c3",
+        "f8d6",
+        "c1g5",
+        "h8e8"
+      ],
+      "depth": 13,
+      "nps": 1859227,
+      "timeMs": 325,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Protects the pawn on e5.",
+        "bestReason": "",
+        "tags": [
+          "defense"
+        ],
+        "punishmentLine": null,
+        "bestLine": null
+      }
+    },
+    {
+      "ply": 5,
+      "evalCp": 15,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "g8f6",
+      "bestMoveSan": "Nf6",
+      "pvSan": [
+        "Nf6",
+        "Nc3",
+        "Bc5",
+        "a3",
+        "d6",
+        "O-O",
+        "O-O",
+        "d3",
+        "a5",
+        "Be3",
+        "Be6",
+        "h3"
+      ],
+      "pvUci": [
+        "g8f6",
+        "b1c3",
+        "f8c5",
+        "a2a3",
+        "d7d6",
+        "e1g1",
+        "e8g8",
+        "d2d3",
+        "a7a5",
+        "c1e3",
+        "c8e6",
+        "h2h3"
+      ],
+      "depth": 12,
+      "nps": 1755311,
+      "timeMs": 321,
+      "terminal": null,
+      "explanation": {
+        "classKey": "good",
+        "headline": "Develops the bishop toward the center.",
+        "bestReason": "",
+        "tags": [
+          "development"
+        ],
+        "punishmentLine": null,
+        "bestLine": {
+          "label": "Best line",
+          "baseFen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "uci": [
+            "d2d4",
+            "e5d4",
+            "f3d4",
+            "g8f6",
+            "d4c6",
+            "d7c6"
+          ],
+          "san": [
+            "d4",
+            "exd4",
+            "Nxd4",
+            "Nf6",
+            "Nxc6",
+            "dxc6"
+          ]
+        }
+      }
+    },
+    {
+      "ply": 6,
+      "evalCp": 46,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "c2c3",
+      "bestMoveSan": "c3",
+      "pvSan": [
+        "c3",
+        "Nf6",
+        "d4",
+        "exd4",
+        "e5",
+        "Ng4",
+        "cxd4",
+        "d5",
+        "Bg5",
+        "f6",
+        "dxc5",
+        "dxc4"
+      ],
+      "pvUci": [
+        "c2c3",
+        "g8f6",
+        "d2d4",
+        "e5d4",
+        "e4e5",
+        "f6g4",
+        "c3d4",
+        "d7d5",
+        "c1g5",
+        "f7f6",
+        "d4c5",
+        "d5c4"
+      ],
+      "depth": 12,
+      "nps": 1773593,
+      "timeMs": 219,
+      "terminal": null,
+      "explanation": {
+        "classKey": "good",
+        "headline": "Develops the bishop toward the center.",
+        "bestReason": "",
+        "tags": [
+          "development"
+        ],
+        "punishmentLine": null,
+        "bestLine": {
+          "label": "Best line",
+          "baseFen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "uci": [
+            "g8f6",
+            "b1c3",
+            "f8c5",
+            "a2a3",
+            "d7d6",
+            "e1g1"
+          ],
+          "san": [
+            "Nf6",
+            "Nc3",
+            "Bc5",
+            "a3",
+            "d6",
+            "O-O"
+          ]
+        }
+      }
+    },
+    {
+      "ply": 7,
+      "evalCp": 14,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "g8f6",
+      "bestMoveSan": "Nf6",
+      "pvSan": [
+        "Nf6",
+        "Nc3",
+        "d6",
+        "d3",
+        "O-O",
+        "a3",
+        "a5",
+        "h3",
+        "h6",
+        "Be3",
+        "Be6",
+        "Qe2"
+      ],
+      "pvUci": [
+        "g8f6",
+        "b1c3",
+        "d7d6",
+        "d2d3",
+        "e8g8",
+        "a2a3",
+        "a7a5",
+        "h2h3",
+        "h7h6",
+        "c1e3",
+        "c8e6",
+        "d1e2"
+      ],
+      "depth": 12,
+      "nps": 1649974,
+      "timeMs": 199,
+      "terminal": null,
+      "explanation": {
+        "classKey": "good",
+        "headline": "Castles to tuck the king away and bring the rook into play.",
+        "bestReason": "",
+        "tags": [
+          "castling"
+        ],
+        "punishmentLine": null,
+        "bestLine": {
+          "label": "Best line",
+          "baseFen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "uci": [
+            "c2c3",
+            "g8f6",
+            "d2d4",
+            "e5d4",
+            "e4e5",
+            "f6g4"
+          ],
+          "san": [
+            "c3",
+            "Nf6",
+            "d4",
+            "exd4",
+            "e5",
+            "Ng4"
+          ]
+        }
+      }
+    },
+    {
+      "ply": 8,
+      "evalCp": 6,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "d2d3",
+      "bestMoveSan": "d3",
+      "pvSan": [
+        "d3",
+        "O-O",
+        "a3",
+        "a5",
+        "Nc3",
+        "d6",
+        "Be3",
+        "Bxe3",
+        "fxe3",
+        "Be6",
+        "Bxe6"
+      ],
+      "pvUci": [
+        "d2d3",
+        "e8g8",
+        "a2a3",
+        "a7a5",
+        "b1c3",
+        "d7d6",
+        "c1e3",
+        "c5e3",
+        "f2e3",
+        "c8e6",
+        "c4e6"
+      ],
+      "depth": 11,
+      "nps": 1697381,
+      "timeMs": 139,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Develops the knight toward the center.",
+        "bestReason": "",
+        "tags": [
+          "development"
+        ],
+        "punishmentLine": null,
+        "bestLine": null
+      }
+    },
+    {
+      "ply": 9,
+      "evalCp": 13,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "d7d6",
+      "bestMoveSan": "d6",
+      "pvSan": [
+        "d6",
+        "Nc3",
+        "O-O",
+        "h3",
+        "h6",
+        "Qe2",
+        "a6",
+        "Be3",
+        "Bxe3",
+        "Qxe3",
+        "Be6",
+        "Bxe6"
+      ],
+      "pvUci": [
+        "d7d6",
+        "b1c3",
+        "e8g8",
+        "h2h3",
+        "h7h6",
+        "d1e2",
+        "a7a6",
+        "c1e3",
+        "c5e3",
+        "e2e3",
+        "c8e6",
+        "c4e6"
+      ],
+      "depth": 12,
+      "nps": 1767623,
+      "timeMs": 207,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Protects the pawn on e4.",
+        "bestReason": "",
+        "tags": [
+          "defense"
+        ],
+        "punishmentLine": null,
+        "bestLine": null
+      }
+    },
+    {
+      "ply": 10,
+      "evalCp": 13,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "b1c3",
+      "bestMoveSan": "Nc3",
+      "pvSan": [
+        "Nc3",
+        "h6",
+        "h3",
+        "d6",
+        "Qe2",
+        "a6",
+        "Be3",
+        "Bxe3",
+        "Qxe3",
+        "Be6",
+        "Bxe6",
+        "fxe6"
+      ],
+      "pvUci": [
+        "b1c3",
+        "h7h6",
+        "h2h3",
+        "d7d6",
+        "d1e2",
+        "a7a6",
+        "c1e3",
+        "c5e3",
+        "e2e3",
+        "c8e6",
+        "c4e6",
+        "f7e6"
+      ],
+      "depth": 12,
+      "nps": 1709189,
+      "timeMs": 158,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Castles to tuck the king away and bring the rook into play.",
+        "bestReason": "",
+        "tags": [
+          "castling"
+        ],
+        "punishmentLine": null,
+        "bestLine": {
+          "label": "Best line",
+          "baseFen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 0 5",
+          "uci": [
+            "d7d6",
+            "b1c3",
+            "e8g8",
+            "h2h3",
+            "h7h6",
+            "d1e2"
+          ],
+          "san": [
+            "d6",
+            "Nc3",
+            "O-O",
+            "h3",
+            "h6",
+            "Qe2"
+          ]
+        }
+      }
+    },
+    {
+      "ply": 11,
+      "evalCp": 19,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "d7d6",
+      "bestMoveSan": "d6",
+      "pvSan": [
+        "d6",
+        "h3",
+        "a6",
+        "Be3",
+        "Bxe3",
+        "fxe3",
+        "Be6",
+        "Bxe6",
+        "fxe6",
+        "a3",
+        "Qe7",
+        "Qe2"
+      ],
+      "pvUci": [
+        "d7d6",
+        "h2h3",
+        "a7a6",
+        "c1e3",
+        "c5e3",
+        "f2e3",
+        "c8e6",
+        "c4e6",
+        "f7e6",
+        "a2a3",
+        "d8e7",
+        "d1e2"
+      ],
+      "depth": 12,
+      "nps": 1829647,
+      "timeMs": 261,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Develops the knight toward the center.",
+        "bestReason": "",
+        "tags": [
+          "development"
+        ],
+        "punishmentLine": null,
+        "bestLine": null
+      }
+    },
+    {
+      "ply": 12,
+      "evalCp": 13,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "c3d5",
+      "bestMoveSan": "Nd5",
+      "pvSan": [
+        "Nd5",
+        "h6",
+        "c3",
+        "Be6",
+        "b4",
+        "Bb6",
+        "Bb2",
+        "a5",
+        "Nxb6",
+        "cxb6",
+        "Bxe6",
+        "fxe6"
+      ],
+      "pvUci": [
+        "c3d5",
+        "h7h6",
+        "c2c3",
+        "c8e6",
+        "b2b4",
+        "c5b6",
+        "c1b2",
+        "a7a5",
+        "d5b6",
+        "c7b6",
+        "c4e6",
+        "f7e6"
+      ],
+      "depth": 12,
+      "nps": 1863677,
+      "timeMs": 236,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Supports central control and avoids weakening the king.",
+        "bestReason": "",
+        "tags": [
+          "center"
+        ],
+        "punishmentLine": null,
+        "bestLine": null
+      }
+    },
+    {
+      "ply": 13,
+      "evalCp": 29,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "c8e6",
+      "bestMoveSan": "Be6",
+      "pvSan": [
+        "Be6",
+        "Nd5",
+        "Bxd5",
+        "Bxd5",
+        "h6",
+        "Bxf6",
+        "Qxf6",
+        "c3",
+        "a6",
+        "b4",
+        "Bb6",
+        "Qc2"
+      ],
+      "pvUci": [
+        "c8e6",
+        "c3d5",
+        "e6d5",
+        "c4d5",
+        "h7h6",
+        "g5f6",
+        "d8f6",
+        "c2c3",
+        "a7a6",
+        "b2b4",
+        "c5b6",
+        "d1c2"
+      ],
+      "depth": 12,
+      "nps": 1875597,
+      "timeMs": 256,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Develops the bishop toward the center.",
+        "bestReason": "",
+        "tags": [
+          "development"
+        ],
+        "punishmentLine": null,
+        "bestLine": {
+          "label": "Best line",
+          "baseFen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7",
+          "uci": [
+            "c3d5",
+            "h7h6",
+            "c2c3",
+            "c8e6",
+            "b2b4",
+            "c5b6"
+          ],
+          "san": [
+            "Nd5",
+            "h6",
+            "c3",
+            "Be6",
+            "b4",
+            "Bb6"
+          ]
+        }
+      }
+    },
+    {
+      "ply": 14,
+      "evalCp": 45,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "g5f6",
+      "bestMoveSan": "Bxf6",
+      "pvSan": [
+        "Bxf6",
+        "Qxf6",
+        "Nd5",
+        "Qd8",
+        "c3",
+        "Bb6",
+        "a3",
+        "Be6",
+        "d4",
+        "exd4",
+        "cxd4",
+        "Ne7"
+      ],
+      "pvUci": [
+        "g5f6",
+        "d8f6",
+        "c3d5",
+        "f6d8",
+        "c2c3",
+        "c5b6",
+        "a2a3",
+        "c8e6",
+        "d3d4",
+        "e5d4",
+        "c3d4",
+        "c6e7"
+      ],
+      "depth": 14,
+      "nps": 1772990,
+      "timeMs": 317,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Top engine choice, maintaining maximum pressure and safety.",
+        "bestReason": "",
+        "tags": [
+          "best"
+        ],
+        "punishmentLine": null,
+        "bestLine": {
+          "label": "Best line",
+          "baseFen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p1B1/2B1P3/2NP1N2/PPP2PPP/R2Q1RK1 b - - 1 7",
+          "uci": [
+            "c8e6",
+            "c3d5",
+            "e6d5",
+            "c4d5",
+            "h7h6",
+            "g5f6"
+          ],
+          "san": [
+            "Be6",
+            "Nd5",
+            "Bxd5",
+            "Bxd5",
+            "h6",
+            "Bxf6"
+          ]
+        }
+      }
+    },
+    {
+      "ply": 15,
+      "evalCp": -11,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "g7g5",
+      "bestMoveSan": "g5",
+      "pvSan": [
+        "g5",
+        "Bg3",
+        "g4",
+        "Nd2",
+        "a6",
+        "Nd5",
+        "Nxd5",
+        "exd5",
+        "Na5",
+        "Nb3",
+        "Nxc4"
+      ],
+      "pvUci": [
+        "g7g5",
+        "h4g3",
+        "g5g4",
+        "f3d2",
+        "a7a6",
+        "c3d5",
+        "f6d5",
+        "e4d5",
+        "c6a5",
+        "d2b3",
+        "a5c4"
+      ],
+      "depth": 11,
+      "nps": 1819568,
+      "timeMs": 264,
+      "terminal": null,
+      "explanation": {
+        "classKey": "inaccuracy",
+        "headline": "Concedes the advantage to g5.",
+        "bestReason": "Bxf6 keeps the position solid and avoids tactical weaknesses.",
+        "tags": [
+          "positional"
+        ],
+        "punishmentLine": {
+          "label": "Punishment",
+          "baseFen": "r1bq1rk1/ppp2pp1/2np1n1p/2b1p3/2B1P2B/2NP1N2/PPP2PPP/R2Q1RK1 b - - 1 8",
+          "uci": [
+            "g7g5",
+            "h4g3",
+            "g5g4",
+            "f3d2",
+            "a7a6",
+            "c3d5"
+          ],
+          "san": [
+            "g5",
+            "Bg3",
+            "g4",
+            "Nd2",
+            "a6",
+            "Nd5"
+          ]
+        },
+        "bestLine": {
+          "label": "Best line",
+          "baseFen": "r1bq1rk1/ppp2pp1/2np1n1p/2b1p1B1/2B1P3/2NP1N2/PPP2PPP/R2Q1RK1 w - - 0 8",
+          "uci": [
+            "g5f6",
+            "d8f6",
+            "c3d5",
+            "f6d8",
+            "c2c3",
+            "c5b6"
+          ],
+          "san": [
+            "Bxf6",
+            "Qxf6",
+            "Nd5",
+            "Qd8",
+            "c3",
+            "Bb6"
+          ]
+        }
+      }
+    },
+    {
+      "ply": 16,
+      "evalCp": -8,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "h4g3",
+      "bestMoveSan": "Bg3",
+      "pvSan": [
+        "Bg3",
+        "Be6",
+        "Bxe6",
+        "fxe6",
+        "h3",
+        "a5",
+        "Qe2",
+        "Nd4",
+        "Nxd4",
+        "Bxd4",
+        "a3",
+        "Qe7"
+      ],
+      "pvUci": [
+        "h4g3",
+        "c8e6",
+        "c4e6",
+        "f7e6",
+        "h2h3",
+        "a7a5",
+        "d1e2",
+        "c6d4",
+        "f3d4",
+        "c5d4",
+        "a2a3",
+        "d8e7"
+      ],
+      "depth": 12,
+      "nps": 1782662,
+      "timeMs": 157,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Top engine choice, maintaining maximum pressure and safety.",
+        "bestReason": "",
+        "tags": [
+          "best"
+        ],
+        "punishmentLine": null,
+        "bestLine": null
+      }
+    },
+    {
+      "ply": 17,
+      "evalCp": -59,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "h6g5",
+      "bestMoveSan": "hxg5",
+      "pvSan": [
+        "hxg5",
+        "Bxg5",
+        "Be6",
+        "Nd5",
+        "Bxd5",
+        "Bxd5",
+        "Kg7",
+        "Qf3",
+        "a5",
+        "c3",
+        "a4",
+        "b4"
+      ],
+      "pvUci": [
+        "h6g5",
+        "h4g5",
+        "c8e6",
+        "c3d5",
+        "e6d5",
+        "c4d5",
+        "g8g7",
+        "d1f3",
+        "a7a5",
+        "c2c3",
+        "a5a4",
+        "b2b4"
+      ],
+      "depth": 13,
+      "nps": 1897609,
+      "timeMs": 297,
+      "terminal": null,
+      "explanation": {
+        "classKey": "good",
+        "headline": "Captures the pawn on g5.",
+        "bestReason": "",
+        "tags": [
+          "capture"
+        ],
+        "punishmentLine": null,
+        "bestLine": {
+          "label": "Best line",
+          "baseFen": "r1bq1rk1/ppp2p2/2np1n1p/2b1p1p1/2B1P2B/2NP1N2/PPP2PPP/R2Q1RK1 w - g6 0 9",
+          "uci": [
+            "h4g3",
+            "c8e6",
+            "c4e6",
+            "f7e6",
+            "h2h3",
+            "a7a5"
+          ],
+          "san": [
+            "Bg3",
+            "Be6",
+            "Bxe6",
+            "fxe6",
+            "h3",
+            "a5"
+          ]
+        }
+      }
+    },
+    {
+      "ply": 18,
+      "evalCp": -60,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "h4g5",
+      "bestMoveSan": "Bxg5",
+      "pvSan": [
+        "Bxg5",
+        "Be6",
+        "Nd5",
+        "Bxd5",
+        "Bxd5",
+        "Kg7",
+        "c3",
+        "a5",
+        "Qf3",
+        "a4",
+        "h3",
+        "Qe7"
+      ],
+      "pvUci": [
+        "h4g5",
+        "c8e6",
+        "c3d5",
+        "e6d5",
+        "c4d5",
+        "g8g7",
+        "c2c3",
+        "a7a5",
+        "d1f3",
+        "a5a4",
+        "h2h3",
+        "d8e7"
+      ],
+      "depth": 14,
+      "nps": 1837099,
+      "timeMs": 291,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Wins material starting with hxg5.",
+        "bestReason": "",
+        "tags": [
+          "material"
+        ],
+        "punishmentLine": null,
+        "bestLine": null
+      }
+    },
+    {
+      "ply": 19,
+      "evalCp": -53,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "c8e6",
+      "bestMoveSan": "Be6",
+      "pvSan": [
+        "Be6",
+        "a3",
+        "Nd4",
+        "b4",
+        "Bb6",
+        "Nd5",
+        "Bxd5",
+        "exd5",
+        "a5",
+        "c3",
+        "axb4",
+        "cxd4"
+      ],
+      "pvUci": [
+        "c8e6",
+        "a2a3",
+        "c6d4",
+        "b2b4",
+        "c5b6",
+        "c3d5",
+        "e6d5",
+        "e4d5",
+        "a7a5",
+        "c2c3",
+        "a5b4",
+        "c3d4"
+      ],
+      "depth": 13,
+      "nps": 2042840,
+      "timeMs": 176,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Captures the pawn on g5.",
+        "bestReason": "",
+        "tags": [
+          "capture"
+        ],
+        "punishmentLine": null,
+        "bestLine": null
+      }
+    },
+    {
+      "ply": 20,
+      "evalCp": 379,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "c3d5",
+      "bestMoveSan": "Nd5",
+      "pvSan": [
+        "Nd5",
+        "Bg4",
+        "Qd2",
+        "Nxe4",
+        "dxe4",
+        "f6",
+        "Bh6+",
+        "Kh7",
+        "Bxf8",
+        "Qxf8",
+        "Nxc7",
+        "Rc8"
+      ],
+      "pvUci": [
+        "c3d5",
+        "c8g4",
+        "d1d2",
+        "f6e4",
+        "d3e4",
+        "f7f6",
+        "g5h6",
+        "g7h7",
+        "h6f8",
+        "d8f8",
+        "d5c7",
+        "a8c8"
+      ],
+      "depth": 13,
+      "nps": 1869331,
+      "timeMs": 299,
+      "terminal": null,
+      "explanation": {
+        "classKey": "blunder",
+        "headline": "Concedes the advantage to Nd5.",
+        "bestReason": "Be6 develops a minor piece toward the center.",
+        "tags": [
+          "positional"
+        ],
+        "punishmentLine": {
+          "label": "Punishment",
+          "baseFen": "r1bq1r2/ppp2pk1/2np1n2/2b1p1B1/2B1P3/2NP4/PPP2PPP/R2Q1RK1 w - - 1 11",
+          "uci": [
+            "c3d5",
+            "c8g4",
+            "d1d2",
+            "f6e4",
+            "d3e4",
+            "f7f6"
+          ],
+          "san": [
+            "Nd5",
+            "Bg4",
+            "Qd2",
+            "Nxe4",
+            "dxe4",
+            "f6"
+          ]
+        },
+        "bestLine": {
+          "label": "Best line",
+          "baseFen": "r1bq1rk1/ppp2p2/2np1n2/2b1p1B1/2B1P3/2NP4/PPP2PPP/R2Q1RK1 b - - 0 10",
+          "uci": [
+            "c8e6",
+            "a2a3",
+            "c6d4",
+            "b2b4",
+            "c5b6",
+            "c3d5"
+          ],
+          "san": [
+            "Be6",
+            "a3",
+            "Nd4",
+            "b4",
+            "Bb6",
+            "Nd5"
+          ]
+        }
+      }
+    },
+    {
+      "ply": 21,
+      "evalCp": 351,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "c8g4",
+      "bestMoveSan": "Bg4",
+      "pvSan": [
+        "Bg4",
+        "Qd2",
+        "Nxe4",
+        "dxe4",
+        "f6",
+        "Bh6+",
+        "Kh7",
+        "Bxf8",
+        "Qxf8",
+        "Nxc7",
+        "Rc8",
+        "Be6"
+      ],
+      "pvUci": [
+        "c8g4",
+        "d1d2",
+        "f6e4",
+        "d3e4",
+        "f7f6",
+        "g5h6",
+        "g7h7",
+        "h6f8",
+        "d8f8",
+        "d5c7",
+        "a8c8",
+        "c4e6"
+      ],
+      "depth": 14,
+      "nps": 1765339,
+      "timeMs": 368,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Top engine choice, maintaining maximum pressure and safety.",
+        "bestReason": "",
+        "tags": [
+          "best"
+        ],
+        "punishmentLine": null,
+        "bestLine": null
+      }
+    },
+    {
+      "ply": 22,
+      "evalCp": 541,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "g5d8",
+      "bestMoveSan": "Bxd8",
+      "pvSan": [
+        "Bxd8",
+        "Nf4",
+        "Bg5",
+        "Na5",
+        "Bxf4",
+        "exf4",
+        "Bd5",
+        "c6",
+        "Qd2",
+        "cxd5",
+        "Qc3+",
+        "Kh7"
+      ],
+      "pvUci": [
+        "g5d8",
+        "d5f4",
+        "d8g5",
+        "c6a5",
+        "g5f4",
+        "e5f4",
+        "c4d5",
+        "c7c6",
+        "d1d2",
+        "c6d5",
+        "d2c3",
+        "g7h7"
+      ],
+      "depth": 12,
+      "nps": 1855762,
+      "timeMs": 206,
+      "terminal": null,
+      "explanation": {
+        "classKey": "inaccuracy",
+        "headline": "Drops the queen on d8 to Bxd8.",
+        "bestReason": "Bg4 develops a minor piece toward the center.",
+        "tags": [
+          "hanging"
+        ],
+        "punishmentLine": {
+          "label": "Punishment",
+          "baseFen": "r1bq1r2/ppp2pk1/2np4/2bnp1B1/2B1P3/3P4/PPP2PPP/R2Q1RK1 w - - 0 12",
+          "uci": [
+            "g5d8",
+            "d5f4",
+            "d8g5",
+            "c6a5",
+            "g5f4",
+            "e5f4"
+          ],
+          "san": [
+            "Bxd8",
+            "Nf4",
+            "Bg5",
+            "Na5",
+            "Bxf4",
+            "exf4"
+          ]
+        },
+        "bestLine": {
+          "label": "Best line",
+          "baseFen": "r1bq1r2/ppp2pk1/2np1n2/2bNp1B1/2B1P3/3P4/PPP2PPP/R2Q1RK1 b - - 2 11",
+          "uci": [
+            "c8g4",
+            "d1d2",
+            "f6e4",
+            "d3e4",
+            "f7f6",
+            "g5h6"
+          ],
+          "san": [
+            "Bg4",
+            "Qd2",
+            "Nxe4",
+            "dxe4",
+            "f6",
+            "Bh6+"
+          ]
+        }
+      }
+    },
+    {
+      "ply": 23,
+      "evalCp": 530,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "c6d8",
+      "bestMoveSan": "Nxd8",
+      "pvSan": [
+        "Nxd8",
+        "exd5",
+        "f6",
+        "d4",
+        "Bxd4",
+        "c3",
+        "Bb6",
+        "Bd3",
+        "Rh8",
+        "h3",
+        "Nf7",
+        "Qf3"
+      ],
+      "pvUci": [
+        "c6d8",
+        "e4d5",
+        "f7f6",
+        "d3d4",
+        "c5d4",
+        "c2c3",
+        "d4b6",
+        "c4d3",
+        "f8h8",
+        "h2h3",
+        "d8f7",
+        "d1f3"
+      ],
+      "depth": 12,
+      "nps": 1857991,
+      "timeMs": 229,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Wins the exchange on d8.",
+        "bestReason": "",
+        "tags": [
+          "exchange"
+        ],
+        "punishmentLine": null,
+        "bestLine": null
+      }
+    },
+    {
+      "ply": 24,
+      "evalCp": 551,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "d8g5",
+      "bestMoveSan": "Bg5",
+      "pvSan": [
+        "Bg5",
+        "f5",
+        "Bxf4",
+        "exf4",
+        "Qh5",
+        "fxe4",
+        "dxe4",
+        "Bd7",
+        "Qg5+",
+        "Kh7",
+        "Rad1",
+        "Bd4"
+      ],
+      "pvUci": [
+        "d8g5",
+        "f7f5",
+        "g5f4",
+        "e5f4",
+        "d1h5",
+        "f5e4",
+        "d3e4",
+        "c8d7",
+        "h5g5",
+        "g7h7",
+        "a1d1",
+        "c5d4"
+      ],
+      "depth": 12,
+      "nps": 1834678,
+      "timeMs": 376,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Moves the knight to safety on f4.",
+        "bestReason": "",
+        "tags": [
+          "retreat"
+        ],
+        "punishmentLine": null,
+        "bestLine": {
+          "label": "Best line",
+          "baseFen": "r1bB1r2/ppp2pk1/2np4/2bnp3/2B1P3/3P4/PPP2PPP/R2Q1RK1 b - - 0 12",
+          "uci": [
+            "c6d8",
+            "e4d5",
+            "f7f6",
+            "d3d4",
+            "c5d4",
+            "c2c3"
+          ],
+          "san": [
+            "Nxd8",
+            "exd5",
+            "f6",
+            "d4",
+            "Bxd4",
+            "c3"
+          ]
+        }
+      }
+    },
+    {
+      "ply": 25,
+      "evalCp": 565,
+      "mateIn": null,
+      "winner": null,
+      "bestMoveUci": "c6a5",
+      "bestMoveSan": "Na5",
+      "pvSan": [
+        "Na5",
+        "Bb3",
+        "Nxb3",
+        "axb3",
+        "Be6",
+        "Qf3",
+        "f6",
+        "Bxf4",
+        "exf4",
+        "Qxf4",
+        "Bd4",
+        "c3"
+      ],
+      "pvUci": [
+        "c6a5",
+        "c4b3",
+        "a5b3",
+        "a2b3",
+        "c8e6",
+        "d1f3",
+        "f7f6",
+        "g5f4",
+        "e5f4",
+        "f3f4",
+        "c5d4",
+        "c2c3"
+      ],
+      "depth": 12,
+      "nps": 1850476,
+      "timeMs": 319,
+      "terminal": null,
+      "explanation": {
+        "classKey": "best",
+        "headline": "Moves the bishop to safety on g5.",
+        "bestReason": "",
+        "tags": [
+          "retreat"
+        ],
+        "punishmentLine": null,
+        "bestLine": null
+      }
+    }
+  ],
+  "classifications": {
+    "1": {
+      "key": "best",
+      "cpLoss": 0,
+      "winLoss": 0.0,
+      "matchedBest": true
+    },
+    "2": {
+      "key": "best",
+      "cpLoss": 0,
+      "winLoss": 0.0,
+      "matchedBest": false
+    },
+    "3": {
+      "key": "best",
+      "cpLoss": 0,
+      "winLoss": 0.0,
+      "matchedBest": true
+    },
+    "4": {
+      "key": "best",
+      "cpLoss": 0,
+      "winLoss": 0.0,
+      "matchedBest": true
+    },
+    "5": {
+      "key": "good",
+      "cpLoss": 37,
+      "winLoss": 3.4,
+      "matchedBest": false
+    },
+    "6": {
+      "key": "good",
+      "cpLoss": 31,
+      "winLoss": 2.8,
+      "matchedBest": false
+    },
+    "7": {
+      "key": "good",
+      "cpLoss": 32,
+      "winLoss": 2.9,
+      "matchedBest": false
+    },
+    "8": {
+      "key": "best",
+      "cpLoss": 0,
+      "winLoss": 0.0,
+      "matchedBest": true
+    },
+    "9": {
+      "key": "best",
+      "cpLoss": 0,
+      "winLoss": 0.0,
+      "matchedBest": true
+    },
+    "10": {
+      "key": "best",
+      "cpLoss": 0,
+      "winLoss": 0.0,
+      "matchedBest": false
+    },
+    "11": {
+      "key": "best",
+      "cpLoss": 0,
+      "winLoss": 0.0,
+      "matchedBest": true
+    },
+    "12": {
+      "key": "best",
+      "cpLoss": 0,
+      "winLoss": 0.0,
+      "matchedBest": true
+    },
+    "13": {
+      "key": "best",
+      "cpLoss": 0,
+      "winLoss": 0.0,
+      "matchedBest": false
+    },
+    "14": {
+      "key": "best",
+      "cpLoss": 16,
+      "winLoss": 1.5,
+      "matchedBest": false
+    },
+    "15": {
+      "key": "inaccuracy",
+      "cpLoss": 56,
+      "winLoss": 5.1,
+      "matchedBest": false
+    },
+    "16": {
+      "key": "best",
+      "cpLoss": 0,
+      "winLoss": 0.0,
+      "matchedBest": true
+    },
+    "17": {
+      "key": "good",
+      "cpLoss": 51,
+      "winLoss": 4.7,
+      "matchedBest": false
+    },
+    "18": {
+      "key": "best",
+      "cpLoss": 0,
+      "winLoss": 0.0,
+      "matchedBest": true
+    },
+    "19": {
+      "key": "best",
+      "cpLoss": 0,
+      "winLoss": 0.0,
+      "matchedBest": true
+    },
+    "20": {
+      "key": "blunder",
+      "cpLoss": 432,
+      "winLoss": 35.0,
+      "matchedBest": false
+    },
+    "21": {
+      "key": "best",
+      "cpLoss": 0,
+      "winLoss": 0.0,
+      "matchedBest": true
+    },
+    "22": {
+      "key": "inaccuracy",
+      "cpLoss": 190,
+      "winLoss": 9.5,
+      "matchedBest": false
+    },
+    "23": {
+      "key": "best",
+      "cpLoss": 0,
+      "winLoss": 0.0,
+      "matchedBest": true
+    },
+    "24": {
+      "key": "best",
+      "cpLoss": 21,
+      "winLoss": 0.8,
+      "matchedBest": false
+    },
+    "25": {
+      "key": "best",
+      "cpLoss": 0,
+      "winLoss": 0.0,
+      "matchedBest": true
+    }
+  },
+  "accuracy": {
+    "w": 94.5,
+    "b": 85.5
+  },
+  "criticalPlies": [
+    20
+  ]
+}
