@@ -94,15 +94,16 @@ if ! command -v python3 >/dev/null 2>&1; then
   exit 1
 fi
 
-if [[ ! -f "$SCRIPT_DIR/server.py" ]]; then
-  echo "Error: server.py not found in $SCRIPT_DIR." >&2
+if [[ ! -f "$SCRIPT_DIR/chessreview/server.py" ]]; then
+  echo "Error: chessreview/server.py not found in $SCRIPT_DIR." >&2
   exit 1
 fi
 
-ARGS=("$SCRIPT_DIR/server.py")
+ARGS=(-m chessreview)
 [[ -n "$HOST" ]] && ARGS+=(--host "$HOST")
 [[ -n "$PORT" ]] && ARGS+=(--port "$PORT")
 [[ -n "$ENGINE" ]] && ARGS+=(--engine "$ENGINE")
 [[ -n "$MOVETIME" ]] && ARGS+=(--movetime "$MOVETIME")
 
+cd "$SCRIPT_DIR"
 exec python3 "${ARGS[@]}"

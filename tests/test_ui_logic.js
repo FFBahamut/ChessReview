@@ -7,9 +7,9 @@
   var isNode = typeof require === "function" && typeof module !== "undefined";
   var L;
   if (isNode) {
-    L = require("../ui_logic.js");
+    L = require("../web/ui_logic.js");
   } else {
-    load("ui_logic.js");
+    load("web/ui_logic.js");
     L = globalThis.ChessReviewLogic;
   }
 
