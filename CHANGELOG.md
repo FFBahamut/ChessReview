@@ -6,8 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.2.0] - 2027-01-01
+
 ### Changed
 - Reorganized repository layout into `chessreview/` (runnable as `python3 -m chessreview`), `web/` (frontend assets), and `.github/` (`CONTRIBUTING.md`, `SECURITY.md`).
+- Launch command `python server.py` is replaced by `./run.sh` or `python3 -m chessreview`.
 - Updated `run.sh`, scripts, tests, and documentation paths to match the new layout.
 
 ### Removed
