@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- Reorganized repository layout into `chessreview/` (runnable as `python3 -m chessreview`), `web/` (frontend assets), and `.github/` (`CONTRIBUTING.md`, `SECURITY.md`).
+- Updated `run.sh`, scripts, tests, and documentation paths to match the new layout.
+
+### Removed
+- Removed unused Unicode glyph constants (`SOLID_*`, `PIECE_GLYPHS`) from `web/app.js` and the unused `--graph-fill-neg` CSS variable from `web/styles.css`.
+
 ### Fixed
 - Made `tests/test_ui_logic.js` output portable across both JavaScriptCore (`print`) and Node.js (`console.log`) so CI passes on Node.
 
