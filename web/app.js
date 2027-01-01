@@ -2,28 +2,6 @@
   "use strict";
 
   const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
-  const SOLID_PAWN = "\u265F\uFE0E";
-  const SOLID_KNIGHT = "\u265E\uFE0E";
-  const SOLID_BISHOP = "\u265D\uFE0E";
-  const SOLID_ROOK = "\u265C\uFE0E";
-  const SOLID_QUEEN = "\u265B\uFE0E";
-  const SOLID_KING = "\u265A\uFE0E";
-
-  const PIECE_GLYPHS = {
-    P: SOLID_PAWN,
-    N: SOLID_KNIGHT,
-    B: SOLID_BISHOP,
-    R: SOLID_ROOK,
-    Q: SOLID_QUEEN,
-    K: SOLID_KING,
-    p: SOLID_PAWN,
-    n: SOLID_KNIGHT,
-    b: SOLID_BISHOP,
-    r: SOLID_ROOK,
-    q: SOLID_QUEEN,
-    k: SOLID_KING,
-  };
-
   const PIECE_NAMES = {
     P: "white pawn",
     N: "white knight",
@@ -251,7 +229,7 @@
       for (const ch of rows[r]) {
         if (ch >= "1" && ch <= "8") {
           f += Number(ch);
-        } else if (PIECE_GLYPHS[ch]) {
+        } else if (PIECE_NAMES[ch]) {
           const rankIdx = 7 - r;
           board[rankIdx * 8 + f] = ch;
           f++;

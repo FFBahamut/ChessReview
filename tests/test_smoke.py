@@ -12,10 +12,10 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import chess_core  # noqa: E402
-import explainer  # noqa: E402
-import server  # noqa: E402
-import uci_client  # noqa: E402
+from chessreview import chess_core  # noqa: E402
+from chessreview import explainer  # noqa: E402
+from chessreview import server  # noqa: E402
+from chessreview import uci_client  # noqa: E402
 
 # Public-domain game: Paul Morphy vs Duke Karl / Count Isouard, Paris 1858 ("The Opera Game")
 OPERA_GAME_PGN = """[Event "Paris Opera"]

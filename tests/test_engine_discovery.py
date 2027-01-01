@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import server  # noqa: E402
+from chessreview import server  # noqa: E402
 
 
 def _make_exec(path: Path, executable: bool = True) -> Path:

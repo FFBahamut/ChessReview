@@ -49,7 +49,6 @@ html[data-theme="dark"] {
   --eval-black: #1c222c;
   --graph-bg: #11161d;
   --graph-fill-pos: rgba(226, 232, 240, 0.26);
-  --graph-fill-neg: rgba(15, 23, 42, 0.65);
   --graph-line: #cbd5e1;
   --graph-zero: rgba(148, 163, 184, 0.42);
   --skeleton-a: #1f2732;
@@ -98,7 +97,6 @@ html[data-theme="light"] {
   --eval-black: #1e293b;
   --graph-bg: #171e29;
   --graph-fill-pos: rgba(241, 245, 249, 0.3);
-  --graph-fill-neg: rgba(15, 23, 42, 0.6);
   --graph-line: #e2e8f0;
   --graph-zero: rgba(148, 163, 184, 0.48);
   --skeleton-a: #e2e8f0;

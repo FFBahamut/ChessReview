@@ -25,11 +25,12 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
-from chess_core import ParsedGame, Position, parse_pgn
-from explainer import explain_move
-from uci_client import UCIClient
+from .chess_core import ParsedGame, Position, parse_pgn
+from .explainer import explain_move
+from .uci_client import UCIClient
 
-APP_DIR = Path(__file__).resolve().parent
+APP_DIR = Path(__file__).resolve().parent.parent
+WEB_DIR = APP_DIR / "web"
 CONFIG_PATH = APP_DIR / "config.json"
 CONFIG_EXAMPLE_PATH = APP_DIR / "config.example.json"
 PLACEHOLDER_ENGINE_PATH = "/path/to/your/uci-engine"
@@ -533,7 +534,7 @@ def make_handler(manager: ReviewManager) -> type[BaseHTTPRequestHandler]:
 
             if path in STATIC_FILES:
                 filename, content_type = STATIC_FILES[path]
-                file_path = APP_DIR / filename
+                file_path = WEB_DIR / filename
                 if not file_path.is_file():
                     self.send_error(HTTPStatus.NOT_FOUND, "Static file not found")
                     return

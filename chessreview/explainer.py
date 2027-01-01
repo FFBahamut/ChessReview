@@ -9,7 +9,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from chess_core import Move, Position, piece_color, sq_name
+from .chess_core import Move, Position, piece_color, sq_name
 
 PIECE_VALUES: dict[str, int] = {
     "p": 1,

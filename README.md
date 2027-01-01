@@ -94,7 +94,7 @@ ChessReview does not bundle a chess engine binary. At startup, it automatically 
 
 **Windows note:** `run.sh` and `scripts/setup_engine.sh` are bash scripts. On Windows, run the server directly with Python:
 ```powershell
-python server.py --engine C:\path\to\stockfish.exe
+python -m chessreview --engine C:\path\to\stockfish.exe
 ```
 Building `ChessEngine` on Windows requires a C++17 compiler and CMake (or Make).
 
@@ -172,14 +172,18 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the module overview and dat
 
 ```text
 ChessReview/
-├── server.py                  # Local HTTP + SSE server, engine discovery, caching
-├── uci_client.py              # Thread-safe, cancellable stdlib UCI subprocess wrapper
-├── chess_core.py              # Pure-Python chess rules, FEN/SAN/UCI, PGN parser
-├── explainer.py               # Deterministic tactical & positional move explainer
-├── ui_logic.js                # Pure JS display formatters, graph scaling, accuracy, retry helpers
-├── index.html                 # Single-page UI layout
-├── styles.css                 # Dark/Light & Green/Brown/Blue themes, animations
-├── app.js                     # Board rendering, SVG pieces, Web Audio, shortcuts, SSE client
+├── chessreview/               # Pure-Python backend package (`python3 -m chessreview`)
+│   ├── __init__.py
+│   ├── __main__.py
+│   ├── server.py              # Local HTTP + SSE server, engine discovery, caching
+│   ├── uci_client.py          # Thread-safe, cancellable stdlib UCI subprocess wrapper
+│   ├── chess_core.py          # Pure-Python chess rules, FEN/SAN/UCI, PGN parser
+│   └── explainer.py           # Deterministic tactical & positional move explainer
+├── web/                       # Zero-dependency browser frontend
+│   ├── index.html             # Single-page UI layout
+│   ├── styles.css             # Dark/Light & Green/Brown/Blue themes, animations
+│   ├── ui_logic.js            # Pure JS display formatters, graph scaling, accuracy, retry helpers
+│   └── app.js                 # Board rendering, SVG pieces, Web Audio, shortcuts, SSE client
 ├── config.example.json        # Example config (copy to git-ignored config.json)
 ├── run.sh                     # Launcher script (--port, --host, --engine, --movetime)
 ├── scripts/
@@ -194,9 +198,13 @@ ChessReview/
 │   ├── test_logic.py          # Mate-loss explainer wording unit tests
 │   ├── test_engine_discovery.py # Discovery order & setup_engine.sh --dry-run tests
 │   └── test_ui_logic.js       # Pure JS logic unit tests
+├── .github/
+│   ├── CONTRIBUTING.md
+│   ├── SECURITY.md
+│   ├── ISSUE_TEMPLATE/
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── workflows/ci.yml
 ├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── SECURITY.md
 └── LICENSE
 ```
 
@@ -207,7 +215,7 @@ ChessReview binds strictly to **`127.0.0.1`** by default and makes **zero extern
 - No PGNs or games ever leave your machine
 - `config.json` and `engines/` are listed in `.gitignore`
 
-See [SECURITY.md](SECURITY.md) for vulnerability reporting and security notes.
+See [.github/SECURITY.md](.github/SECURITY.md) for vulnerability reporting and security notes, and [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md) for contributing guidelines.
 
 ## FAQ
 

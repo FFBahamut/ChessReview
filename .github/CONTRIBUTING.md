@@ -31,7 +31,7 @@ Run the JavaScript pure-logic tests:
 - **Zero runtime dependencies:** Stick to Python's standard library and vanilla HTML/CSS/JS. No external CDNs, fonts, analytics, or bundled engines.
 - **Privacy:** Never commit `config.json`, `engines/`, personal paths (`/Users/...`), real usernames, or private games. Use public-domain or clearly invented sample games in tests.
 - **Python:** Type hints with `from __future__ import annotations`, clear docstrings, and `unittest` for tests.
-- **JavaScript / CSS:** Strict mode (`"use strict";`), pure helpers in `ui_logic.js`, maintain WCAG contrast and respect `prefers-reduced-motion`.
+- **JavaScript / CSS:** Strict mode (`"use strict";`), pure helpers in `web/ui_logic.js`, maintain WCAG contrast and respect `prefers-reduced-motion`.
 
 ## Reporting a Bug
 

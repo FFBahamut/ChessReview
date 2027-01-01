@@ -4,20 +4,21 @@ ChessReview is a small, zero-dependency, local-first web app designed to keep ev
 
 ## Components
 
-- **`server.py` (Local HTTP + SSE Server):**
-  - Binds to `127.0.0.1` only using Python's `ThreadingHTTPServer`.
-  - Discovers a usable UCI engine binary in priority order (`--engine`, `CHESS_ENGINE_PATH`, `config.json`, `./engines/ChessEngine`, `../ChessEngine`, `stockfish` on `PATH`).
+- **`chessreview/server.py` (Local HTTP + SSE Server):**
+  - Entry point via `python3 -m chessreview` (or `./run.sh`).
+  - Binds to `127.0.0.1` only using Python's `ThreadingHTTPServer` and serves frontend files from `web/`.
+  - Discovers a usable UCI engine binary in priority order relative to the repo root (`--engine`, `CHESS_ENGINE_PATH`, `config.json`, `./engines/ChessEngine`, `../ChessEngine`, `stockfish` on `PATH`).
   - Manages a single active analysis worker thread per review job, caches completed reviews in memory (`pgnHash:movetimeMs`), handles cancellation cleanly, and streams evaluations to the browser via Server-Sent Events (`/api/review/stream`).
-- **`uci_client.py` (UCI Subprocess Wrapper):**
+- **`chessreview/uci_client.py` (UCI Subprocess Wrapper):**
   - Spawns the configured UCI engine binary over stdin/stdout pipes (`stderr` drained safely in a background thread).
   - Polls with short read ticks for responsive cancellation while honoring generous total deadlines for `uciok`, `readyok`, and `bestmove`.
-- **`chess_core.py` (Rules & PGN Parser):**
+- **`chessreview/chess_core.py` (Rules & PGN Parser):**
   - Pure-Python chess representation (`Position`, `Move`), legal move generation, FEN/SAN/UCI conversions, terminal state detection (checkmate, stalemate, insufficient material), and Chess.com/Lichess PGN parsing (headers, `{[%clk ...]}`, comments, variations, NAGs, zero-castling).
-- **`explainer.py` (Tactical & Positional Explainer):**
+- **`chessreview/explainer.py` (Tactical & Positional Explainer):**
   - Deterministic offline analyzer that compares `fen_before`, `played_move`, `fen_after`, and the engine's principal variation lines to emit concise plain-English explanations (forced mates, missed/allowed mates, hanging pieces, forks, castling, development, center control) plus previewable punishment/best lines.
-- **`ui_logic.js` (Pure Frontend Display Logic):**
+- **`web/ui_logic.js` (Pure Frontend Display Logic):**
   - Dependency-free helpers shared by the browser and JS unit tests: White-perspective mate/centipawn display formatting (`M7`, `-M7`, `+1.6`, `"Missed mate in 7"`), tanh Eval Graph scaling, estimated accuracy calculation from centipawn loss, critical-moment navigation, and client-side retry-mode move checking.
-- **`index.html`, `styles.css`, `app.js` (Browser UI):**
+- **`web/index.html`, `web/styles.css`, `web/app.js` (Browser UI):**
   - Renders the responsive board with original inline SVG pieces, best-move arrow below pieces, corner classification badge, wider eval bar, dark Eval Graph, collapsible Import PGN card, Web Audio API sound synthesizer, theme/board palette switching, keyboard shortcuts, line preview/watch playback, and retry mode.
 
 ## Data Flow

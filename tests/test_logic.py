@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import chess_core  # noqa: E402
-import explainer  # noqa: E402
+from chessreview import chess_core  # noqa: E402
+from chessreview import explainer  # noqa: E402
 
 
 class ExplainerMateTextTest(unittest.TestCase):

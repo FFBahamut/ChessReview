@@ -32,15 +32,15 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import chess_core  # noqa: E402
-import explainer  # noqa: E402
-import server  # noqa: E402
-import uci_client  # noqa: E402
+from chessreview import chess_core  # noqa: E402
+from chessreview import explainer  # noqa: E402
+from chessreview import server  # noqa: E402
+from chessreview import uci_client  # noqa: E402
 
 DATA_PATH = ROOT / "docs" / "data" / "sample-review.json"
 SVG_PATH = ROOT / "docs" / "images" / "chessreview-demo.svg"
-STYLES_PATH = ROOT / "styles.css"
-APP_JS_PATH = ROOT / "app.js"
+STYLES_PATH = ROOT / "web" / "styles.css"
+APP_JS_PATH = ROOT / "web" / "app.js"
 
 TOTAL_DURATION_S = 28.0
 PSEUDO_MATE_GUARD = 9000
